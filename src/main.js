@@ -254,8 +254,9 @@ function setMode(nextMode) {
 // --- Load Blender GLB & Navigation Data ---
 async function initScene() {
   try {
+    const baseUrl = import.meta.env.BASE_URL || "./";
     loadingDetail.textContent = "載入空間導航與碰撞邊界…";
-    const navRes = await fetch("/models/c_unit_nav.json");
+    const navRes = await fetch(`${baseUrl}models/c_unit_nav.json`);
     if (!navRes.ok) throw new Error(`無法讀取 c_unit_nav.json (${navRes.status})`);
     navData = await navRes.json();
 
@@ -277,7 +278,7 @@ async function initScene() {
 
     loadingDetail.textContent = "載入 C_Unit_v2.glb 室內模型與材質…";
     const loader = new GLTFLoader();
-    const gltf = await loader.loadAsync("/models/C_Unit_v2.glb");
+    const gltf = await loader.loadAsync(`${baseUrl}models/C_Unit_v2.glb`);
     const root = gltf.scene;
 
     root.traverse((obj) => {
