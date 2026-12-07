@@ -1,0 +1,9 @@
+{
+  "install": "bash .agents/setup-blender-mcp.sh",
+  "terminals": [
+    {
+      "name": "Blender Headless MCP",
+      "command": "xvfb-run -a -s '-screen 0 1920x1080x24' blender --window-geometry 0 0 1920 1080"
+    }
+  ]
+}
