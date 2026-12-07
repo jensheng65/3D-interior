@@ -15,7 +15,9 @@ const fpsCrosshair = document.getElementById("fps-crosshair");
 const roomBadge = document.getElementById("current-room-badge");
 const roomLabelsLayer = document.getElementById("room-labels-layer");
 const hintBar = document.getElementById("controls-hint-bar");
-const touchDpad = document.getElementById("touch-dpad");
+const virtualJoystick = document.getElementById("virtual-joystick");
+const joystickBase = document.getElementById("joystick-base");
+const joystickKnob = document.getElementById("joystick-knob");
 
 const btnFps = document.getElementById("mode-btn-fps");
 const btnWow = document.getElementById("mode-btn-wow");
@@ -23,6 +25,7 @@ const btnTop = document.getElementById("mode-btn-top");
 const btnPointerLock = document.getElementById("btn-pointer-lock");
 const btnToggleLabels = document.getElementById("btn-toggle-labels");
 const btnResetPos = document.getElementById("btn-reset-pos");
+const btnAlignCam = document.getElementById("btn-align-cam");
 
 // --- Three.js Scene & Renderer ---
 const scene = new THREE.Scene();
@@ -119,14 +122,37 @@ const transition = {
   fromFov: 62,
 };
 
-// Input state
+// Input state (Keyboard + Independent Multi-Touch Joystick & Look/Pinch)
 const keys = new Set();
-const dpadState = { forward: false, backward: false, left: false, right: false };
-let isLeftDragging = false;
-let isRightDragging = false;
-let lastPointerX = 0;
-let lastPointerY = 0;
+const joyState = {
+  active: false,
+  pointerId: null,
+  x: 0, // [-1, 1] right
+  y: 0, // [-1, 1] forward (up is positive)
+  mag: 0, // [0, 1]
+};
+const canvasPointers = new Map(); // pointerId -> { x, y, button, pointerType }
+let lastPinchDist = 0;
+let isRightMouseDragging = false;
 let headBobPhase = 0;
+
+function isTouchDevice() {
+  return (
+    window.matchMedia?.("(pointer: coarse)").matches ||
+    navigator.maxTouchPoints > 0 ||
+    window.innerWidth <= 900
+  );
+}
+
+function resetJoystick() {
+  joyState.active = false;
+  joyState.pointerId = null;
+  joyState.x = 0;
+  joyState.y = 0;
+  joyState.mag = 0;
+  if (joystickKnob) joystickKnob.style.transform = "translate3d(0px, 0px, 0)";
+  joystickBase?.classList.remove("is-active");
+}
 
 const raycaster = new THREE.Raycaster();
 const tmpVecA = new THREE.Vector3();
@@ -155,27 +181,38 @@ function computeBaseTopHeight() {
 
 // --- Mode Switching ---
 function updateHintBar() {
+  const touchUI = isTouchDevice();
   if (currentMode === "fps") {
-    const locked = document.pointerLockElement === renderer.domElement;
-    hintBar.innerHTML = `
-      <span class="hint-item"><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> 室內走動</span>
-      <span class="hint-item"><kbd class="kbd">Shift</kbd> 快走</span>
-      <span class="hint-item"><kbd class="kbd">${locked ? "滑鼠移動" : "左鍵拖曳 / 點擊鎖定"}</kbd> 環顧四周</span>
-      <span class="hint-item"><kbd class="kbd">1</kbd><kbd class="kbd">2</kbd><kbd class="kbd">3</kbd> 切換視角</span>
-    `;
+    if (touchUI) {
+      hintBar.innerHTML = `<span class="hint-item">左下搖桿移動 · 右手滑動畫面轉向</span>`;
+    } else {
+      const locked = document.pointerLockElement === renderer.domElement;
+      hintBar.innerHTML = `
+        <span class="hint-item"><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> 室內走動</span>
+        <span class="hint-item"><kbd class="kbd">Shift</kbd> 快走</span>
+        <span class="hint-item"><kbd class="kbd">${locked ? "滑鼠移動" : "拖曳畫面 / 鎖定準星"}</kbd> 環顧</span>
+      `;
+    }
   } else if (currentMode === "wow") {
-    hintBar.innerHTML = `
-      <span class="hint-item"><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> 操控人物走動</span>
-      <span class="hint-item"><kbd class="kbd">左鍵拖曳</kbd> 環繞觀察人物</span>
-      <span class="hint-item"><kbd class="kbd">右鍵拖曳</kbd> 轉向並跟隨</span>
-      <span class="hint-item"><kbd class="kbd">滾輪</kbd> 拉近 / 拉遠鏡頭</span>
-    `;
+    if (touchUI) {
+      hintBar.innerHTML = `<span class="hint-item">左下搖桿走動 · 單指環繞 · 雙指縮放</span>`;
+    } else {
+      hintBar.innerHTML = `
+        <span class="hint-item"><kbd class="kbd">W</kbd><kbd class="kbd">A</kbd><kbd class="kbd">S</kbd><kbd class="kbd">D</kbd> 走動</span>
+        <span class="hint-item"><kbd class="kbd">左鍵拖曳</kbd> 環繞人物</span>
+        <span class="hint-item"><kbd class="kbd">右鍵拖曳</kbd> 轉向跟隨</span>
+        <span class="hint-item"><kbd class="kbd">滾輪</kbd> 縮放</span>
+      `;
+    }
   } else {
-    hintBar.innerHTML = `
-      <span class="hint-item lock-notice">俯瞰全室格局模式｜已停用人物移動</span>
-      <span class="hint-item"><kbd class="kbd">滾輪</kbd> 縮放平面檢視比例</span>
-      <span class="hint-item"><kbd class="kbd">1</kbd> 或 <kbd class="kbd">2</kbd> 返回室內繼續走動</span>
-    `;
+    if (touchUI) {
+      hintBar.innerHTML = `<span class="hint-item lock-notice">俯瞰格局（已停用移動）· 雙指縮放</span>`;
+    } else {
+      hintBar.innerHTML = `
+        <span class="hint-item lock-notice">俯瞰全室格局模式｜已停用人物移動</span>
+        <span class="hint-item"><kbd class="kbd">滾輪</kbd> 縮放檢視比例</span>
+      `;
+    }
   }
 }
 
@@ -208,11 +245,9 @@ function setMode(nextMode) {
   // Clear all active movement inputs when entering Top-Down mode
   if (nextMode === "top") {
     keys.clear();
-    dpadState.forward = false;
-    dpadState.backward = false;
-    dpadState.left = false;
-    dpadState.right = false;
-    document.querySelectorAll(".dpad-btn.is-pressed").forEach((el) => el.classList.remove("is-pressed"));
+    resetJoystick();
+    canvasPointers.clear();
+    lastPinchDist = 0;
   }
 
   // Synchronize yaw smoothly between FPS and WoW
@@ -238,15 +273,17 @@ function setMode(nextMode) {
 
   const isTop = currentMode === "top";
   const isFps = currentMode === "fps";
+  const isWow = currentMode === "wow";
 
   avatar.group.visible = !isFps;
   fpsCrosshair.classList.toggle("is-hidden", !isFps);
   container.classList.toggle("is-top-mode", isTop);
 
   // Strict enforcement: hide all movement controls in Top-Down mode
-  touchDpad.classList.toggle("is-hidden", isTop);
+  virtualJoystick.classList.toggle("is-hidden", isTop);
   btnResetPos.classList.toggle("is-hidden", isTop);
   btnPointerLock.classList.toggle("is-hidden", !isFps);
+  btnAlignCam.classList.toggle("is-hidden", !isWow);
   btnToggleLabels.classList.toggle("is-hidden", !isTop);
 
   setPlanVisibility(isTop);
@@ -539,7 +576,7 @@ document.addEventListener("pointerlockchange", () => {
 
 btnToggleLabels.addEventListener("click", () => {
   showPlanLabels = !showPlanLabels;
-  btnToggleLabels.textContent = showPlanLabels ? "隱藏房名標記" : "顯示房名標記";
+  btnToggleLabels.textContent = showPlanLabels ? "隱藏房名" : "顯示房名";
   if (currentMode === "top") {
     roomLabelsLayer.classList.toggle("is-visible", showPlanLabels);
   }
@@ -553,6 +590,13 @@ btnResetPos.addEventListener("click", () => {
   camYaw = charYaw;
   fpsPitch = 0;
   updateCurrentRoomUI();
+});
+
+btnAlignCam.addEventListener("click", () => {
+  if (currentMode === "wow") {
+    camYaw = charYaw;
+    wowPitch = 0.2;
+  }
 });
 
 window.addEventListener("keydown", (e) => {
@@ -583,82 +627,165 @@ window.addEventListener("keyup", (e) => {
 
 window.addEventListener("blur", () => {
   keys.clear();
-  isLeftDragging = false;
-  isRightDragging = false;
+  resetJoystick();
+  canvasPointers.clear();
+  lastPinchDist = 0;
+  isRightMouseDragging = false;
 });
 
-// Touch / On-screen D-Pad bindings
-document.querySelectorAll(".dpad-btn").forEach((btn) => {
-  const dir = btn.dataset.dir;
-  const press = (ev) => {
-    ev.preventDefault();
-    if (currentMode === "top") return;
-    dpadState[dir] = true;
-    btn.classList.add("is-pressed");
-  };
-  const release = (ev) => {
-    ev.preventDefault();
-    dpadState[dir] = false;
-    btn.classList.remove("is-pressed");
-  };
-  btn.addEventListener("pointerdown", press);
-  btn.addEventListener("pointerup", release);
-  btn.addEventListener("pointerleave", release);
-  btn.addEventListener("pointercancel", release);
+// --- 360-Degree Virtual Analog Joystick (Multi-Touch Safe via pointerId) ---
+function updateJoystickFromEvent(e) {
+  const rect = joystickBase.getBoundingClientRect();
+  const cx = rect.left + rect.width * 0.5;
+  const cy = rect.top + rect.height * 0.5;
+  const maxR = rect.width * 0.5 - 12;
+
+  let dx = e.clientX - cx;
+  let dy = e.clientY - cy;
+  const dist = Math.hypot(dx, dy);
+  const clampedDist = Math.min(dist, maxR);
+
+  if (dist > 1e-4) {
+    dx = (dx / dist) * clampedDist;
+    dy = (dy / dist) * clampedDist;
+  }
+
+  joystickKnob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+
+  const normMag = clampedDist / Math.max(1, maxR);
+  const deadzone = 0.09;
+  if (normMag < deadzone) {
+    joyState.x = 0;
+    joyState.y = 0;
+    joyState.mag = 0;
+  } else {
+    const remapped = (normMag - deadzone) / (1 - deadzone);
+    joyState.x = (dx / clampedDist) * remapped;
+    joyState.y = (-dy / clampedDist) * remapped; // screen up (-dy) => forward (+y)
+    joyState.mag = Math.min(1, remapped);
+  }
+}
+
+joystickBase.addEventListener("pointerdown", (e) => {
+  if (currentMode === "top") return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (joyState.active) return;
+  joyState.active = true;
+  joyState.pointerId = e.pointerId;
+  joystickBase.classList.add("is-active");
+  joystickBase.setPointerCapture?.(e.pointerId);
+  updateJoystickFromEvent(e);
 });
 
-// Mouse / Pointer Look & Orbit
+joystickBase.addEventListener("pointermove", (e) => {
+  if (!joyState.active || e.pointerId !== joyState.pointerId) return;
+  if (currentMode === "top") {
+    resetJoystick();
+    return;
+  }
+  e.preventDefault();
+  e.stopPropagation();
+  updateJoystickFromEvent(e);
+});
+
+function handleJoyEnd(e) {
+  if (!joyState.active || e.pointerId !== joyState.pointerId) return;
+  e.preventDefault();
+  resetJoystick();
+}
+joystickBase.addEventListener("pointerup", handleJoyEnd);
+joystickBase.addEventListener("pointercancel", handleJoyEnd);
+joystickBase.addEventListener("lostpointercapture", handleJoyEnd);
+
+// --- Canvas Multi-Touch Look / Orbit & Pinch-to-Zoom + Desktop Mouse ---
 renderer.domElement.addEventListener("contextmenu", (e) => e.preventDefault());
 
+function getPinchDistance() {
+  const pts = [...canvasPointers.values()];
+  if (pts.length < 2) return 0;
+  return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+}
+
 renderer.domElement.addEventListener("pointerdown", (e) => {
-  if (currentMode === "top") return;
-  if (e.button === 2) {
-    isRightDragging = true;
-  } else if (e.button === 0) {
-    isLeftDragging = true;
+  if (e.pointerId === joyState.pointerId) return;
+  canvasPointers.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY,
+    button: e.button,
+    pointerType: e.pointerType,
+  });
+  if (e.button === 2) isRightMouseDragging = true;
+  renderer.domElement.setPointerCapture?.(e.pointerId);
+
+  if (canvasPointers.size === 2) {
+    lastPinchDist = getPinchDistance();
   }
-  lastPointerX = e.clientX;
-  lastPointerY = e.clientY;
 });
 
-window.addEventListener("pointerup", (e) => {
-  if (e.button === 2) isRightDragging = false;
-  if (e.button === 0) isLeftDragging = false;
-});
+renderer.domElement.addEventListener("pointermove", (e) => {
+  // Desktop Pointer Lock mode (no pointerdown needed)
+  if (document.pointerLockElement === renderer.domElement && currentMode === "fps") {
+    camYaw -= e.movementX * 0.0023;
+    fpsPitch = THREE.MathUtils.clamp(fpsPitch - e.movementY * 0.0021, -1.32, 1.32);
+    charYaw = camYaw;
+    return;
+  }
 
-window.addEventListener("mousemove", (e) => {
-  if (currentMode === "top") return;
+  const rec = canvasPointers.get(e.pointerId);
+  if (!rec) return;
 
-  const locked = document.pointerLockElement === renderer.domElement;
-  if (currentMode === "fps") {
-    if (locked) {
-      camYaw -= e.movementX * 0.0023;
-      fpsPitch = THREE.MathUtils.clamp(fpsPitch - e.movementY * 0.0021, -1.32, 1.32);
-      charYaw = camYaw;
-    } else if (isLeftDragging || isRightDragging) {
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-      camYaw -= dx * 0.0042;
-      fpsPitch = THREE.MathUtils.clamp(fpsPitch - dy * 0.0036, -1.32, 1.32);
-      charYaw = camYaw;
-    }
-  } else if (currentMode === "wow") {
-    if (isLeftDragging || isRightDragging) {
-      const dx = e.clientX - lastPointerX;
-      const dy = e.clientY - lastPointerY;
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-      camYaw -= dx * 0.0048;
-      wowPitch = THREE.MathUtils.clamp(wowPitch + dy * 0.0038, -0.42, 1.18);
-      // WoW Right-Drag: steers character facing directly with camera!
-      if (isRightDragging) {
-        charYaw = camYaw;
+  const dx = e.clientX - rec.x;
+  const dy = e.clientY - rec.y;
+  rec.x = e.clientX;
+  rec.y = e.clientY;
+
+  // 2-Finger Pinch-to-Zoom (works in Mode 2 WoW AND Mode 3 Top-Down!)
+  if (canvasPointers.size >= 2) {
+    const dist = getPinchDistance();
+    if (lastPinchDist > 10 && dist > 10) {
+      const delta = lastPinchDist - dist; // >0 pinch in (zoom out), <0 spread (zoom in)
+      if (currentMode === "wow") {
+        wowDist = THREE.MathUtils.clamp(wowDist + delta * 0.009, 0.95, 3.8);
+      } else if (currentMode === "top") {
+        topZoomFactor = THREE.MathUtils.clamp(topZoomFactor + delta * 0.0032, 0.62, 1.45);
       }
     }
+    lastPinchDist = dist;
+    return;
+  }
+
+  // Single-finger / single-mouse drag look & orbit (disabled in Mode 3 Top-Down)
+  if (currentMode === "top") return;
+
+  const isTouch = e.pointerType === "touch";
+  if (currentMode === "fps") {
+    const yawSens = isTouch ? 0.0066 : 0.0042;
+    const pitchSens = isTouch ? 0.0052 : 0.0036;
+    camYaw -= dx * yawSens;
+    fpsPitch = THREE.MathUtils.clamp(fpsPitch - dy * pitchSens, -1.32, 1.32);
+    charYaw = camYaw;
+  } else if (currentMode === "wow") {
+    const yawSens = isTouch ? 0.0072 : 0.0048;
+    const pitchSens = isTouch ? 0.0052 : 0.0038;
+    camYaw -= dx * yawSens;
+    wowPitch = THREE.MathUtils.clamp(wowPitch + dy * pitchSens, -0.42, 1.18);
+    if (isRightMouseDragging) {
+      charYaw = camYaw;
+    }
   }
 });
+
+function removeCanvasPointer(e) {
+  if (e.button === 2) isRightMouseDragging = false;
+  canvasPointers.delete(e.pointerId);
+  if (canvasPointers.size < 2) {
+    lastPinchDist = 0;
+  }
+}
+renderer.domElement.addEventListener("pointerup", removeCanvasPointer);
+renderer.domElement.addEventListener("pointercancel", removeCanvasPointer);
+renderer.domElement.addEventListener("lostpointercapture", removeCanvasPointer);
 
 renderer.domElement.addEventListener(
   "wheel",
@@ -677,6 +804,7 @@ window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  updateHintBar();
 });
 
 // --- Movement & Camera Update Loop ---
@@ -794,20 +922,26 @@ function animate(now) {
       if (currentMode === "fps") charYaw = camYaw;
     }
 
-    let forwardInput = 0;
-    let rightInput = 0;
-    if (keys.has("KeyW") || keys.has("ArrowUp") || dpadState.forward) forwardInput += 1;
-    if (keys.has("KeyS") || keys.has("ArrowDown") || dpadState.backward) forwardInput -= 1;
-    if (keys.has("KeyD") || keys.has("ArrowRight") || dpadState.right) rightInput += 1;
-    if (keys.has("KeyA") || keys.has("ArrowLeft") || dpadState.left) rightInput -= 1;
+    let forwardInput = joyState.y;
+    let rightInput = joyState.x;
+    if (keys.has("KeyW") || keys.has("ArrowUp")) forwardInput += 1;
+    if (keys.has("KeyS") || keys.has("ArrowDown")) forwardInput -= 1;
+    if (keys.has("KeyD") || keys.has("ArrowRight")) rightInput += 1;
+    if (keys.has("KeyA") || keys.has("ArrowLeft")) rightInput -= 1;
 
-    if (forwardInput !== 0 || rightInput !== 0) {
-      const len = Math.hypot(forwardInput, rightInput);
-      forwardInput /= len;
-      rightInput /= len;
+    const rawLen = Math.hypot(forwardInput, rightInput);
+    if (rawLen > 0.01) {
+      const dirFwd = forwardInput / rawLen;
+      const dirRgt = rightInput / rawLen;
+      const throttle = Math.min(1, rawLen); // analog [0..1] for gentle doorway maneuvering!
 
       const sprinting = keys.has("ShiftLeft") || keys.has("ShiftRight");
-      const speed = sprinting ? SPRINT_SPEED : WALK_SPEED;
+      const maxSpeed = sprinting
+        ? SPRINT_SPEED
+        : joyState.active && joyState.mag > 0.9
+          ? 3.25
+          : WALK_SPEED;
+      const speed = maxSpeed * throttle;
 
       // Forward for yaw is (-sin(yaw), -cos(yaw)); Right for yaw is (cos(yaw), -sin(yaw))
       const fwdX = -Math.sin(camYaw);
@@ -815,8 +949,8 @@ function animate(now) {
       const rgtX = Math.cos(camYaw);
       const rgtZ = -Math.sin(camYaw);
 
-      const moveDirX = fwdX * forwardInput + rgtX * rightInput;
-      const moveDirZ = fwdZ * forwardInput + rgtZ * rightInput;
+      const moveDirX = fwdX * dirFwd + rgtX * dirRgt;
+      const moveDirZ = fwdZ * dirFwd + rgtZ * dirRgt;
 
       const targetX = charPos.x + moveDirX * speed * dt;
       const targetZ = charPos.z + moveDirZ * speed * dt;
@@ -839,14 +973,14 @@ function animate(now) {
       actualMoveSpeed = dt > 1e-5 ? movedDist / dt : 0;
 
       if (currentMode === "wow") {
-        // Rotate avatar smoothly toward travel direction (unless right-dragging locks facing)
-        if (!isRightDragging) {
+        // Rotate avatar smoothly toward travel direction (unless right-mouse-dragging locks facing)
+        if (!isRightMouseDragging) {
           const desiredCharYaw = Math.atan2(-moveDirX, -moveDirZ);
           charYaw = lerpAngle(charYaw, desiredCharYaw, Math.min(1, dt * 13));
         }
-        // Subtle gentle auto-follow of camera yaw when walking & not dragging mouse
-        if (!isLeftDragging && !isRightDragging && Math.abs(rightInput) > 0.2) {
-          camYaw = lerpAngle(camYaw, charYaw, Math.min(1, dt * 1.4));
+        // Gentle auto-follow of camera yaw when turning character & not touching/dragging screen
+        if (canvasPointers.size === 0 && Math.abs(dirRgt) > 0.25) {
+          camYaw = lerpAngle(camYaw, charYaw, Math.min(1, dt * 1.5));
         }
       } else {
         charYaw = camYaw;

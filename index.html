@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
     <title>C 戶 3D 室內空間漫遊｜三視角互動預覽</title>
     <meta
       name="description"
@@ -25,7 +28,7 @@
         <div class="loading-panel">
           <div class="loading-spinner" aria-hidden="true"></div>
           <p class="loading-title">正在載入 C 戶 3D 室內模型…</p>
-          <p id="loading-detail" class="loading-sub">讀取 Blender 匯出網格與空間碰撞資料</p>
+          <p id="loading-detail" class="loading-sub">讀取實景家具與空間碰撞資料</p>
         </div>
       </div>
 
@@ -40,11 +43,35 @@
 
       <!-- Top Navigation & Camera Switcher HUD -->
       <header id="hud-header">
-        <div class="brand-cluster">
-          <h1 class="unit-title">C 戶 3D 室內漫遊</h1>
-          <div class="meta-row">
-            <span id="current-room-badge" class="room-badge">客餐廳</span>
-            <span class="unit-spec">約 21.4 坪 · 兩衛修正版</span>
+        <div class="top-bar-row">
+          <div class="brand-cluster">
+            <h1 class="unit-title">C 戶 3D 漫遊</h1>
+            <div class="meta-row">
+              <span id="current-room-badge" class="room-badge">客餐廳</span>
+              <span class="unit-spec">約 21.4 坪 · 實景還原</span>
+            </div>
+          </div>
+
+          <div class="utility-cluster">
+            <button
+              id="btn-pointer-lock"
+              type="button"
+              class="util-btn desktop-only-btn"
+              title="鎖定滑鼠以直接轉動第一人稱視角（Esc 解除）"
+            >
+              鎖定滑鼠準星
+            </button>
+            <button
+              id="btn-toggle-labels"
+              type="button"
+              class="util-btn is-hidden"
+              title="顯示或隱藏房間名稱標記"
+            >
+              隱藏房名
+            </button>
+            <button id="btn-reset-pos" type="button" class="util-btn" title="將人物移回客餐廳入口">
+              回到起點
+            </button>
           </div>
         </div>
 
@@ -94,32 +121,33 @@
             </span>
           </button>
         </nav>
-
-        <div class="utility-cluster">
-          <button id="btn-pointer-lock" type="button" class="util-btn" title="鎖定滑鼠以直接轉動第一人稱視角（Esc 解除）">
-            鎖定滑鼠準星
-          </button>
-          <button id="btn-toggle-labels" type="button" class="util-btn is-hidden" title="顯示或隱藏房間名稱標記">
-            隱藏房名標記
-          </button>
-          <button id="btn-reset-pos" type="button" class="util-btn" title="將人物移回客餐廳入口">
-            回到客廳起點
-          </button>
-        </div>
       </header>
 
-      <!-- Bottom Contextual Guidance & Touch Controls -->
+      <!-- Bottom Contextual Controls & Analog Virtual Joystick -->
       <footer id="hud-footer">
-        <div id="controls-hint-bar" class="hint-bar">
-          <!-- Populated dynamically per camera mode -->
+        <!-- 360-degree Analog Virtual Joystick (Bottom-Left; hidden in Top-Down mode!) -->
+        <div id="virtual-joystick" class="joystick-zone" aria-label="虛擬搖桿移動控制">
+          <div id="joystick-base" class="joystick-base">
+            <span class="joy-tick joy-n"></span>
+            <span class="joy-tick joy-e"></span>
+            <span class="joy-tick joy-s"></span>
+            <span class="joy-tick joy-w"></span>
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+          <span class="joystick-caption">拖曳移動</span>
         </div>
 
-        <!-- Touch / On-screen D-Pad for mobile or mouse-only testing (hidden in Top-Down mode!) -->
-        <div id="touch-dpad" class="touch-dpad" aria-label="方向移動控制">
-          <button id="dpad-up" type="button" class="dpad-btn dpad-up" data-dir="forward" aria-label="前進">▲</button>
-          <button id="dpad-left" type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="左移">◀</button>
-          <button id="dpad-down" type="button" class="dpad-btn dpad-down" data-dir="backward" aria-label="後退">▼</button>
-          <button id="dpad-right" type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右移">▶</button>
+        <!-- Contextual Hint Pill & Optional Mobile Look/Align Action -->
+        <div class="footer-right-cluster">
+          <button
+            id="btn-align-cam"
+            type="button"
+            class="util-btn align-cam-btn is-hidden"
+            title="將鏡頭轉回人物正後方"
+          >
+            鏡頭回正
+          </button>
+          <div id="controls-hint-bar" class="hint-bar"></div>
         </div>
       </footer>
     </main>
