@@ -142,11 +142,17 @@ def save_dining_stone_tex(path: Path) -> Path:
     h, w = 512, 512
     y = np.linspace(0, 1, h)[:, None]
     x = np.linspace(0, 1, w)[None, :]
-    stripes = 0.055 * np.sin(x * 26.0) + 0.03 * np.sin(x * 61.0 + 1.2)
+    # Diagonal/linear warm grey & cream travertine bands matching IMG_3184
+    diag = x * 0.85 + y * 0.52
+    stripes = (
+        0.095 * np.sin(diag * 24.0)
+        + 0.055 * np.sin(diag * 53.0 + 1.1)
+        + 0.025 * np.cos(diag * 110.0)
+    )
     arr = np.zeros((h, w, 3), dtype=np.float32)
-    arr[:, :, 0] = np.clip(0.84 + stripes, 0, 1)
-    arr[:, :, 1] = np.clip(0.81 + stripes * 0.95, 0, 1)
-    arr[:, :, 2] = np.clip(0.78 + stripes * 0.90, 0, 1)
+    arr[:, :, 0] = np.clip(0.80 + stripes, 0.55, 0.96)
+    arr[:, :, 1] = np.clip(0.76 + stripes * 0.95, 0.52, 0.94)
+    arr[:, :, 2] = np.clip(0.72 + stripes * 0.90, 0.48, 0.91)
     Image.fromarray((arr * 255).astype(np.uint8), "RGB").save(path)
     return path
 
@@ -165,21 +171,40 @@ def save_walnut_tex(path: Path) -> Path:
     return path
 
 
-def save_sofa_weave_tex(path: Path) -> Path:
-    rng = np.random.default_rng(55)
+def save_sage_sofa_tex(path: Path) -> Path:
+    """Sage/olive-moss green woven fabric matching IMG_3211 & IMG_3210."""
+    rng = np.random.default_rng(3211)
     sz = 256
-    noise = rng.normal(0, 0.022, (sz, sz))
+    y = np.linspace(0, 1, sz)[:, None]
+    x = np.linspace(0, 1, sz)[None, :]
+    weave = 0.014 * np.sin(x * 160.0) * np.sin(y * 160.0) + rng.normal(0, 0.020, (sz, sz))
     arr = np.zeros((sz, sz, 3), dtype=np.float32)
-    arr[:, :, 0] = np.clip(0.38 + noise, 0, 1)
-    arr[:, :, 1] = np.clip(0.36 + noise, 0, 1)
-    arr[:, :, 2] = np.clip(0.34 + noise, 0, 1)
+    arr[:, :, 0] = np.clip(0.49 + weave, 0, 1)
+    arr[:, :, 1] = np.clip(0.51 + weave, 0, 1)
+    arr[:, :, 2] = np.clip(0.37 + weave * 0.85, 0, 1)
+    Image.fromarray((arr * 255).astype(np.uint8), "RGB").save(path)
+    return path
+
+
+def save_cream_rug_tex(path: Path) -> Path:
+    """Warm oatmeal/linen woven area rug matching IMG_3184 & IMG_3185."""
+    rng = np.random.default_rng(3185)
+    sz = 256
+    y = np.linspace(0, 1, sz)[:, None]
+    x = np.linspace(0, 1, sz)[None, :]
+    weave = 0.015 * np.sin(x * 120.0) + 0.012 * np.sin(y * 90.0) + rng.normal(0, 0.015, (sz, sz))
+    arr = np.zeros((sz, sz, 3), dtype=np.float32)
+    arr[:, :, 0] = np.clip(0.76 + weave, 0, 1)
+    arr[:, :, 1] = np.clip(0.73 + weave, 0, 1)
+    arr[:, :, 2] = np.clip(0.65 + weave, 0, 1)
     Image.fromarray((arr * 255).astype(np.uint8), "RGB").save(path)
     return path
 
 
 oak_path = save_oak_tex(TEX_DIR / "oak_planks.png")
 walnut_path = save_walnut_tex(TEX_DIR / "walnut_grain.png")
-sofa_weave_path = save_sofa_weave_tex(TEX_DIR / "sofa_weave.png")
+sage_sofa_path = save_sage_sofa_tex(TEX_DIR / "sage_sofa_weave.png")
+cream_rug_path = save_cream_rug_tex(TEX_DIR / "living_oatmeal_rug.png")
 bath_tile_path = save_grid_tile_tex(TEX_DIR / "warm_porcelain.png", (0.76, 0.76, 0.73), (0.60, 0.60, 0.58), grid=2, streak=0.02)
 kitchen_tile_path = save_grid_tile_tex(TEX_DIR / "kitchen_cream_tile.png", (0.87, 0.85, 0.79), (0.72, 0.70, 0.65), grid=2, streak=0.008)
 balcony_tile_path = save_grid_tile_tex(TEX_DIR / "balcony_charcoal.png", (0.32, 0.33, 0.34), (0.52, 0.52, 0.52), grid=4, streak=0.01)
@@ -225,15 +250,16 @@ make_mat("Clear glazing", (0.74, 0.88, 0.93), 0.08, 0.1, None, alpha=0.26)
 mat_kitchen_floor = make_mat("Photo Kitchen Polished Tile", (0.87, 0.85, 0.79), 0.20, 0.0, kitchen_tile_path)
 mat_travertine = make_mat("Photo Travertine Stone", (0.79, 0.72, 0.61), 0.48, 0.0, travertine_path)
 mat_blue_mosaic = make_mat("Photo Blue Mosaic Tile", (0.33, 0.39, 0.42), 0.38, 0.0, mosaic_path)
-mat_taupe_cabinet = make_mat("Photo Greige Wardrobe", (0.69, 0.65, 0.61), 0.55, 0.0)
+mat_taupe_cabinet = make_mat("Photo Greige Wardrobe", (0.61, 0.57, 0.53), 0.52, 0.0)
 mat_walnut_wood = make_mat("Photo Medium Walnut", (0.40, 0.29, 0.20), 0.50, 0.0, walnut_path)
-mat_dark_door = make_mat("Photo Espresso Entry Door", (0.14, 0.09, 0.07), 0.45, 0.05)
-mat_sofa_fabric = make_mat("Photo Warm Grey Sofa Fabric", (0.38, 0.36, 0.34), 0.88, 0.0, sofa_weave_path)
-mat_sofa_pillow = make_mat("Photo Sofa Cushion", (0.44, 0.41, 0.38), 0.86, 0.0, sofa_weave_path)
-mat_cream_rug = make_mat("Photo Living Cream Rug", (0.80, 0.77, 0.70), 0.92, 0.0)
-mat_ottoman = make_mat("Photo Boucle White Ottoman", (0.86, 0.85, 0.82), 0.90, 0.0)
-mat_curtain = make_mat("Photo Sheer Ivory Curtain", (0.93, 0.90, 0.82), 0.75, 0.0, None, alpha=0.86)
-mat_dining_top = make_mat("Photo Striped Stone Tabletop", (0.84, 0.81, 0.78), 0.32, 0.0, dining_stone_path)
+mat_dark_door = make_mat("Photo Espresso Entry Door", (0.12, 0.08, 0.06), 0.45, 0.05)
+mat_door_frame_light = make_mat("Photo Light Greige Door Frame", (0.79, 0.77, 0.72), 0.52, 0.0)
+mat_sofa_fabric = make_mat("Photo Sage Olive Sofa Fabric", (0.49, 0.51, 0.37), 0.90, 0.0, sage_sofa_path)
+mat_sofa_pillow = make_mat("Photo Sage Olive Cushion", (0.45, 0.47, 0.33), 0.88, 0.0, sage_sofa_path)
+mat_cream_rug = make_mat("Photo Living Oatmeal Rug", (0.76, 0.73, 0.65), 0.94, 0.0, cream_rug_path)
+mat_ottoman = make_mat("Photo Boucle White Ottoman", (0.86, 0.85, 0.81), 0.92, 0.0)
+mat_curtain = make_mat("Photo Sheer Ivory Curtain", (0.94, 0.91, 0.83), 0.78, 0.0, None, alpha=0.88)
+mat_dining_top = make_mat("Photo Striped Stone Tabletop", (0.80, 0.76, 0.72), 0.30, 0.0, dining_stone_path)
 mat_leather_tan = make_mat("Photo Tan Chair Cushion", (0.58, 0.41, 0.29), 0.62, 0.0)
 mat_white_lacquer = make_mat("Photo Matte White Furniture", (0.93, 0.93, 0.91), 0.38, 0.0)
 mat_mattress = make_mat("Photo Quilted Mattress", (0.90, 0.91, 0.92), 0.72, 0.0)
@@ -245,6 +271,7 @@ mat_lamp_glow = make_mat("Photo Warm Lamp Core", (1.0, 0.95, 0.84), 0.2, 0.0, em
 mat_clock_terra = make_mat("Photo Terracotta Clock", (0.66, 0.28, 0.16), 0.42, 0.05)
 mat_reeds_glass = make_mat("Photo Reeded Glass", (0.82, 0.86, 0.85), 0.22, 0.05, None, alpha=0.52)
 mat_balcony_slat = make_mat("Photo Champagne Slat Ceiling", (0.64, 0.62, 0.54), 0.42, 0.35)
+mat_desk_stool = make_mat("Photo Warm Grey Stool Fabric", (0.42, 0.40, 0.38), 0.88, 0.0)
 
 # Apply polished cream tile to Kitchen floor & travertine to existing TV stone panel & espresso to entry door
 if "Kitchen / floor" in bpy.data.objects:
@@ -253,9 +280,9 @@ if "Kitchen / floor" in bpy.data.objects:
 
 if "TV warm stone panel" in bpy.data.objects:
     tv_p = bpy.data.objects["TV warm stone panel"]
-    # Adjust width & position to match IMG_3192 (travertine left + blue mosaic right + tall side cabinet)
-    tv_p.location = (0.06 * S, 1.84 * S, 1.28)
-    tv_p.dimensions = (0.07 * S, 1.26 * S, 2.48)
+    # Match IMG_3184 & IMG_3192: travertine rises cleanly to the West soffit (z=2.51) and sits slightly proud of mosaic niche
+    tv_p.location = (0.08 * S, 1.84 * S, 1.26)
+    tv_p.dimensions = (0.09 * S, 1.26 * S, 2.50)
     bpy.ops.object.select_all(action="DESELECT")
     tv_p.select_set(True)
     bpy.context.view_layer.objects.active = tv_p
@@ -265,8 +292,8 @@ if "TV warm stone panel" in bpy.data.objects:
 
 if "TV floating oak low cabinet" in bpy.data.objects:
     tv_c = bpy.data.objects["TV floating oak low cabinet"]
-    tv_c.location = (0.20 * S, 2.10 * S, 0.31)
-    tv_c.dimensions = (0.38 * S, 1.76 * S, 0.28)
+    tv_c.location = (0.20 * S, 2.12 * S, 0.31)
+    tv_c.dimensions = (0.38 * S, 1.78 * S, 0.28)
     bpy.ops.object.select_all(action="DESELECT")
     tv_c.select_set(True)
     bpy.context.view_layer.objects.active = tv_c
@@ -275,6 +302,21 @@ if "TV floating oak low cabinet" in bpy.data.objects:
 if "Entry dark door" in bpy.data.objects:
     bpy.data.objects["Entry dark door"].data.materials.clear()
     bpy.data.objects["Entry dark door"].data.materials.append(mat_dark_door)
+
+# Match IMG_3184 & IMG_3185 ceiling & interior doorway frames:
+# 1) Remove East-wall Living perimeter ceiling drop so sofa wall meets flat ceiling cleanly
+if "Living_Dining perimeter ceiling drop.001" in bpy.data.objects:
+    bpy.data.objects.remove(bpy.data.objects["Living_Dining perimeter ceiling drop.001"], do_unlink=True)
+
+# 2) Remove black floor threshold rails from interior doorways & paint bedroom/bath door frames warm light greige
+INTERIOR_LIGHT_DOORWAYS = ("Bedroom 02 doorway", "Bedroom 03 doorway", "Master doorway", "Ensuite doorway", "Shared bathroom doorway")
+for o in list(bpy.data.objects):
+    if "doorway rail" in o.name and o.location.z < 0.05:
+        bpy.data.objects.remove(o, do_unlink=True)
+        continue
+    if o.name.startswith(INTERIOR_LIGHT_DOORWAYS) and o.type == "MESH":
+        o.data.materials.clear()
+        o.data.materials.append(mat_door_frame_light)
 
 
 # --- Helper Builders (coordinates x, y in unscaled floorplan units, z in meters) ---
@@ -316,61 +358,166 @@ def add_cyl(name, x, y, z, rx, ry, dz, mat, col=furn_col, rot=(0, 0, 0), obstacl
 
 
 # ==============================================================================
-# 1. LIVING & DINING ROOM (IMG_3184, IMG_3185, IMG_3192)
+# 1. LIVING & DINING ROOM (IMG_3184, IMG_3185, IMG_3192 + NEW SOFA IMG_3210/3211)
 # ==============================================================================
-# Entry Shoe & Storage Cabinet (IMG_3184: greige tall unit + middle niche + intercom)
-add_box("Entry tall shoe cabinet L", 1.22, 0.22, 1.21, 0.34, 0.40, 2.42, mat_taupe_cabinet, bevel=0.006)
-add_box("Entry lower shoe cabinet R", 1.69, 0.22, 0.45, 0.60, 0.40, 0.90, mat_taupe_cabinet, bevel=0.006)
-add_box("Entry niche counter", 1.69, 0.22, 0.92, 0.60, 0.41, 0.03, mat_white_lacquer)
-add_box("Entry upper shoe cabinet R", 1.69, 0.20, 1.93, 0.60, 0.36, 0.98, mat_taupe_cabinet, bevel=0.006, obstacle=False)
-add_box("Entry intercom screen", 1.64, 0.03, 1.24, 0.16, 0.02, 0.11, mat_ac_vent, obstacle=False)
+# Entry Shoe & Storage Cabinet (IMG_3184: looking South toward entry door,
+# RIGHT side adjacent to entry door has upper+niche+intercom+lower 2-door cabinet;
+# LEFT side toward Bedroom 03 has full-height tall greige cabinet door!)
+# Right section (x in [1.06, 1.70], right next to entry door x=1.03):
+add_box("Entry shoe toe-kick R", 1.38, 0.20, 0.05, 0.62, 0.34, 0.10, mat_taupe_cabinet, obstacle=False)
+add_box("Entry lower shoe cabinet R", 1.38, 0.22, 0.51, 0.64, 0.40, 0.82, mat_taupe_cabinet, bevel=0.005)
+add_box("Entry lower door seam", 1.38, 0.422, 0.51, 0.008, 0.008, 0.80, mat_ac_vent, obstacle=False)
+add_box("Entry niche counter", 1.38, 0.225, 0.935, 0.64, 0.41, 0.03, mat_white_lacquer)
+add_box("Entry niche back panel", 1.38, 0.10, 1.19, 0.64, 0.02, 0.48, mat_door_frame_light, obstacle=False)
+add_box("Entry intercom screen", 1.44, 0.12, 1.24, 0.15, 0.02, 0.10, mat_ac_vent, obstacle=False)
+add_box("Entry niche outlet", 1.22, 0.12, 1.14, 0.09, 0.015, 0.06, mat_white_lacquer, obstacle=False)
+add_box("Entry upper shoe cabinet R", 1.38, 0.22, 1.93, 0.64, 0.40, 0.98, mat_taupe_cabinet, bevel=0.005, obstacle=False)
+add_box("Entry upper door seam", 1.38, 0.422, 1.93, 0.008, 0.008, 0.96, mat_ac_vent, obstacle=False)
+# Left section (x in [1.70, 2.06], full-height tall unit closer to East wall / Bed 03):
+add_box("Entry shoe toe-kick L", 1.88, 0.20, 0.05, 0.34, 0.34, 0.10, mat_taupe_cabinet, obstacle=False)
+add_box("Entry tall shoe cabinet L", 1.88, 0.22, 1.26, 0.36, 0.40, 2.32, mat_taupe_cabinet, bevel=0.005)
+add_box("Entry tall cabinet seam", 1.70, 0.422, 1.26, 0.008, 0.008, 2.30, mat_ac_vent, obstacle=False)
 
-# TV Wall Right Section: Blue mosaic tile + shelves + terracotta wall clock + greige tall side column (IMG_3192)
-add_box("TV blue mosaic feature panel", 0.05, 2.72, 1.46, 0.05, 0.50, 2.10, mat_blue_mosaic, obstacle=False)
-add_box("TV shelf 1", 0.14, 2.72, 1.06, 0.20, 0.48, 0.018, mat_chrome, obstacle=False)
-add_box("TV shelf 2", 0.14, 2.72, 1.56, 0.20, 0.48, 0.018, mat_chrome, obstacle=False)
+# TV Wall Details: Fluted oak low cabinet grooves, travertine outlet, recessed blue mosaic niche + shelves + terracotta clock + greige tall pillar (IMG_3184, IMG_3192)
+for fy in np.linspace(1.30, 2.94, 15):
+    add_box(f"TV cabinet flute {fy:.2f}", 0.392, float(fy), 0.31, 0.006, 0.008, 0.26, mat_ac_vent, obstacle=False)
+add_box("TV wall outlet plate", 0.128, 1.80, 0.86, 0.012, 0.12, 0.07, mat_white_lacquer, obstacle=False)
+add_box("TV blue mosaic feature panel", 0.04, 2.72, 1.46, 0.04, 0.50, 2.12, mat_blue_mosaic, obstacle=False)
+add_box("TV shelf 1", 0.14, 2.72, 1.06, 0.20, 0.48, 0.014, mat_ac_vent, obstacle=False)
+add_box("TV shelf 2", 0.14, 2.72, 1.56, 0.20, 0.48, 0.014, mat_ac_vent, obstacle=False)
 add_cyl("TV orange wall clock", 0.085, 2.72, 1.84, 0.14, 0.14, 0.04, mat_clock_terra, rot=(0, math.pi / 2, 0), obstacle=False)
 add_box("TV right greige tall pillar cabinet", 0.20, 3.10, 1.26, 0.38, 0.26, 2.52, mat_taupe_cabinet, bevel=0.006)
+add_box("TV pillar light switch", 0.392, 3.12, 1.18, 0.012, 0.09, 0.06, mat_white_lacquer, obstacle=False)
 
-# Gathered sheer ivory floor-to-ceiling curtain beside TV pillar & balcony door (IMG_3192)
-for i in range(6):
-    cy = 3.25 + i * 0.055
-    add_cyl(f"Balcony sheer curtain pleat {i}", 0.11, cy, 1.26, 0.048, 0.042, 2.48, mat_curtain, obstacle=False, verts=16)
+# Rich S-fold sheer ivory floor-to-ceiling curtain beside TV pillar & balcony door (IMG_3184, IMG_3192)
+for i in range(14):
+    cy = 3.25 + i * 0.056
+    cx = 0.13 + (0.032 if i % 2 == 0 else -0.022)
+    add_cyl(f"Balcony sheer curtain pleat {i}", cx, cy, 1.26, 0.048, 0.042, 2.48, mat_curtain, obstacle=False, verts=16)
 
 # Kitchen Reeded Glass Black-Framed Sliding Door parked open (IMG_3180, IMG_3192)
 add_box("Kitchen sliding door frame", 0.05, 1.05, 1.10, 0.04, 0.72, 2.18, mat_ac_vent, obstacle=False)
 add_box("Kitchen reeded glass panel", 0.05, 1.05, 1.10, 0.018, 0.66, 2.10, mat_reeds_glass, obstacle=False)
 
-# Sofa Area (IMG_3184, IMG_3185: wide deep warm-grey 2-module sofa between Bedroom 03 & Bedroom 02 doors)
-add_box("Living woven area rug", 1.66, 2.38, 0.007, 1.42, 2.28, 0.014, mat_cream_rug, obstacle=False)
-add_box("Sofa base module S", 2.66, 1.82, 0.22, 0.90, 1.10, 0.32, mat_sofa_fabric, bevel=0.03)
-add_box("Sofa base module N", 2.66, 2.93, 0.22, 0.90, 1.10, 0.32, mat_sofa_fabric, bevel=0.03)
-add_box("Sofa backrest", 3.00, 2.375, 0.56, 0.22, 2.20, 0.54, mat_sofa_fabric, bevel=0.04)
-add_box("Sofa armrest S", 2.68, 1.21, 0.38, 0.86, 0.15, 0.52, mat_sofa_fabric, bevel=0.03)
-add_box("Sofa armrest N", 2.68, 3.54, 0.38, 0.86, 0.15, 0.52, mat_sofa_fabric, bevel=0.03)
-add_box("Sofa cushion 1", 2.82, 1.68, 0.58, 0.18, 0.44, 0.42, mat_sofa_pillow, bevel=0.04, rot_z=0.12, obstacle=False)
-add_box("Sofa cushion 2", 2.82, 3.08, 0.58, 0.18, 0.44, 0.42, mat_sofa_pillow, bevel=0.04, rot_z=-0.10, obstacle=False)
-for sx in (2.26, 3.04):
-    for sy in (1.28, 2.37, 3.46):
-        add_cyl("Sofa chrome leg", sx, sy, 0.035, 0.018, 0.018, 0.07, mat_chrome, obstacle=False, verts=12)
+# Living Room Recessed Ceiling Downlights (IMG_3185: pair over sofa + one near Bed 03 door)
+for idx_dl, (dlx, dly) in enumerate(((2.15, 2.65), (2.15, 2.28), (2.15, 1.05))):
+    add_cyl(f"Living downlight trim {idx_dl}", dlx, dly, H - 0.008, 0.052, 0.052, 0.014, mat_white_lacquer, col=ceil_col, obstacle=False, verts=18)
+    add_cyl(f"Living downlight glow {idx_dl}", dlx, dly, H - 0.014, 0.036, 0.036, 0.008, mat_lamp_glow, col=ceil_col, obstacle=False, verts=16)
 
-# Round white ottoman & oval oak side table & cylinder floor lamp (IMG_3184, IMG_3185)
-add_cyl("Living round white ottoman", 2.04, 1.44, 0.18, 0.24, 0.24, 0.34, mat_ottoman)
-add_cyl("Sofa side table top", 2.78, 3.74, 0.51, 0.20, 0.30, 0.028, bpy.data.materials["Light natural oak"])
-add_cyl("Sofa side table leg", 2.78, 3.74, 0.25, 0.045, 0.045, 0.50, bpy.data.materials["Light natural oak"], obstacle=False)
-add_cyl("Sofa cylinder paper lamp", 2.98, 1.03, 0.48, 0.095, 0.095, 0.92, mat_lamp_glow, obstacle=False)
+# ==============================================================================
+# NEW SOFA (IMG_3211 & IMG_3210): Sage-olive low-profile modular sofa
+# Exact user specs: Width = 235 cm, Depth = 90 cm, Seat Height = 33 cm, Armrest on RIGHT!
+# Facing sofa (+X toward East wall x=3.2): RIGHT = South (-Y), LEFT = North (+Y).
+# ==============================================================================
+# Woven oatmeal area rug tucked ~28 cm under the front edge of the new sofa (IMG_3184, IMG_3185)
+add_box("Living woven area rug", 1.84, 2.38, 0.007, 1.50, 2.34, 0.014, mat_cream_rug, obstacle=False)
+
+# Exact meter-to-floorplan conversions:
+SOFA_W_M = 2.35
+SOFA_D_M = 0.90
+SOFA_SEAT_H = 0.33
+SOFA_BACK_H = 0.68
+SOFA_ARM_H = 0.56
+SOFA_GLIDE_H = 0.015
+
+# Position against East wall inner face (x = 3.135) with 2 cm air gap -> back at x = 3.118
+sofa_x_back = 3.118
+sofa_d = SOFA_D_M / S           # 0.7835 units
+sofa_x_ctr = sofa_x_back - sofa_d / 2.0
+sofa_y_ctr = 2.375              # Centered between Bed 03 door (0.88) & Bed 02 door (3.87)
+sofa_w = SOFA_W_M / S           # 2.0457 units
+sofa_y_right = sofa_y_ctr - sofa_w / 2.0  # South (Right when facing sofa)
+
+# Sub-component widths in meters (summing to exact 2.35 m):
+# Right armrest: 0.21 m | Right seat: 0.92 m | seam: 0.01 m | Left open daybed module: 1.21 m
+arm_w = 0.21 / S
+seat_r_w = 0.92 / S
+seam_w = 0.01 / S
+seat_l_w = 1.21 / S
+back_d = 0.24 / S
+back_l_w = 0.76 / S  # Leaves leftmost 0.45 m completely open (daybed platform matching IMG_3211!)
+
+y_arm_ctr = sofa_y_right + arm_w / 2.0
+y_seat_r_ctr = sofa_y_right + arm_w + seat_r_w / 2.0
+y_seat_l_start = sofa_y_right + arm_w + seat_r_w + seam_w
+y_seat_l_ctr = y_seat_l_start + seat_l_w / 2.0
+y_back_l_ctr = y_seat_l_start + back_l_w / 2.0
+x_back_ctr = sofa_x_back - back_d / 2.0
+
+# Recessed dark floor base shadow plinth (1.5 cm floor-hugging look)
+add_box("Sofa recessed base plinth", sofa_x_ctr, sofa_y_ctr, SOFA_GLIDE_H / 2.0, sofa_d - 0.06, sofa_w - 0.06, SOFA_GLIDE_H, mat_ac_vent, obstacle=False)
+
+# Right chunky square armrest (South end, height 56 cm, depth 90 cm)
+add_box("Sofa armrest R", sofa_x_ctr, y_arm_ctr, SOFA_GLIDE_H + (SOFA_ARM_H - SOFA_GLIDE_H) / 2.0, sofa_d, arm_w, SOFA_ARM_H - SOFA_GLIDE_H, mat_sofa_fabric, bevel=0.032)
+
+# Right seat module (seat top at exact z = 0.33 m)
+add_box("Sofa seat module R", sofa_x_ctr, y_seat_r_ctr, SOFA_GLIDE_H + (SOFA_SEAT_H - SOFA_GLIDE_H) / 2.0, sofa_d, seat_r_w, SOFA_SEAT_H - SOFA_GLIDE_H, mat_sofa_fabric, bevel=0.032)
+
+# Left armless daybed seat module (seat top at exact z = 0.33 m, extending 45 cm past its backrest!)
+add_box("Sofa seat module L", sofa_x_ctr, y_seat_l_ctr, SOFA_GLIDE_H + (SOFA_SEAT_H - SOFA_GLIDE_H) / 2.0, sofa_d, seat_l_w, SOFA_SEAT_H - SOFA_GLIDE_H, mat_sofa_fabric, bevel=0.032)
+
+# Two plush backrests (sitting cleanly from z = 0.31 to z = 0.68 m)
+back_h = SOFA_BACK_H - (SOFA_SEAT_H - 0.02)
+back_z = (SOFA_SEAT_H - 0.02) + back_h / 2.0
+add_box("Sofa backrest R", x_back_ctr, y_seat_r_ctr, back_z, back_d, seat_r_w - 0.008, back_h, mat_sofa_fabric, bevel=0.038)
+add_box("Sofa backrest L", x_back_ctr, y_back_l_ctr, back_z, back_d, back_l_w, back_h, mat_sofa_fabric, bevel=0.038)
+
+# Two matching olive-sage throw pillows nestled in the right corner (matching IMG_3210!)
+for pname, px, py, pz, pw, ph, pthick, rz, ry in (
+    ("Sofa throw pillow back", sofa_x_back - back_d - 0.06, y_arm_ctr + arm_w * 0.5 + 0.21, SOFA_SEAT_H + 0.21, 0.43, 0.43, 0.085, 0.16, 0.18),
+    ("Sofa throw pillow front", sofa_x_back - back_d - 0.14, y_arm_ctr + arm_w * 0.5 + 0.36, SOFA_SEAT_H + 0.18, 0.39, 0.39, 0.080, -0.22, 0.22),
+):
+    pil = add_box(pname, px, py, pz, pthick, pw, ph, mat_sofa_pillow, bevel=0.032, rot_z=rz, obstacle=False)
+    pil.rotation_euler.y = ry
+    for p in pil.data.polygons:
+        p.use_smooth = True
+
+# Plump rounded white boucle ottoman (IMG_3184, IMG_3185 — soft marshmallow pouf, not sharp cylinder!)
+bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.29, depth=0.33, location=(2.04 * S, 1.36 * S, 0.165))
+ott = bpy.context.object
+ott.scale = (1.06, 0.96, 1.0)
+bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+ott_bev = ott.modifiers.new("SoftPouf", "BEVEL")
+ott_bev.width = 0.085
+ott_bev.segments = 4
+for p in ott.data.polygons:
+    p.use_smooth = True
+link_photo_obj(ott, "Living round white ottoman", mat_ottoman, furn_col, is_obstacle=True)
+
+# Oval oak side table cleanly North of sofa (IMG_3184: oval tabletop + central column + oval floor base plinth!)
+add_cyl("Sofa side table top", 2.78, 3.64, 0.51, 0.19, 0.28, 0.026, bpy.data.materials["Light natural oak"])
+add_cyl("Sofa side table leg", 2.78, 3.64, 0.26, 0.042, 0.042, 0.48, bpy.data.materials["Light natural oak"], obstacle=False)
+add_cyl("Sofa side table base", 2.78, 3.64, 0.015, 0.16, 0.22, 0.028, bpy.data.materials["Light natural oak"], obstacle=False)
+
+# Slim white cylinder floor lamp cleanly between right armrest and Bedroom 03 doorway (IMG_3185)
+add_cyl("Sofa cylinder paper lamp", 2.96, 1.12, 0.47, 0.09, 0.09, 0.92, mat_lamp_glow, obstacle=False)
 
 # Dining Area (IMG_3184, IMG_3192: oval striped-stone dining table + 2 curved oak chairs + UFO pendant lamp)
-add_cyl("Dining oval stone tabletop", 1.28, 4.38, 0.74, 0.42, 0.66, 0.032, mat_dining_top)
+add_cyl("Dining oval stone tabletop", 1.28, 4.38, 0.74, 0.42, 0.66, 0.032, mat_dining_top, verts=40)
 for lx, ly in ((1.03, 4.02), (1.53, 4.02), (1.03, 4.74), (1.53, 4.74)):
     add_cyl("Dining table oak leg", lx, ly, 0.365, 0.026, 0.026, 0.73, bpy.data.materials["Light natural oak"], obstacle=False, verts=14)
 
 
 def add_dining_chair(name_prefix, cx, cy, yaw):
     add_cyl(f"{name_prefix} seat", cx, cy, 0.45, 0.21, 0.20, 0.045, mat_leather_tan, rot=(0, 0, yaw))
-    bx = cx - math.sin(yaw) * 0.19
-    by = cy - math.cos(yaw) * 0.19
-    add_box(f"{name_prefix} curved back", bx, by, 0.69, 0.42, 0.04, 0.14, bpy.data.materials["Light natural oak"], bevel=0.015, rot_z=yaw, obstacle=False)
+    # Smooth curved wraparound oak backrest arc (matching IMG_3184!)
+    arc_r = 0.205
+    for idx_s, ang_deg in enumerate((-62, -31, 0, 31, 62)):
+        ang = yaw + math.radians(ang_deg)
+        sx = cx - math.sin(ang) * arc_r
+        sy = cy - math.cos(ang) * arc_r
+        add_box(
+            f"{name_prefix} back arc {idx_s}",
+            sx, sy, 0.70, 0.115, 0.032, 0.13,
+            bpy.data.materials["Light natural oak"],
+            bevel=0.010, rot_z=-ang, obstacle=False,
+        )
+    # Two rear backrest uprights connecting legs to curved back
+    for dx in (-0.15, 0.15):
+        dy = -0.15
+        rx = cx + dx * math.cos(yaw) - dy * math.sin(yaw)
+        ry = cy + dx * math.sin(yaw) + dy * math.cos(yaw)
+        add_cyl(f"{name_prefix} back post {dx:+.2f}", rx, ry, 0.58, 0.016, 0.016, 0.26, bpy.data.materials["Light natural oak"], obstacle=False, verts=10)
     for dx, dy in ((-0.16, -0.15), (0.16, -0.15), (-0.16, 0.15), (0.16, 0.15)):
         rx = cx + dx * math.cos(yaw) - dy * math.sin(yaw)
         ry = cy + dx * math.sin(yaw) + dy * math.cos(yaw)
@@ -392,6 +539,8 @@ bpy.ops.mesh.primitive_torus_add(
 saucer = bpy.context.object
 saucer.scale.z = 0.62
 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+for p in saucer.data.polygons:
+    p.use_smooth = True
 link_photo_obj(saucer, "Dining saucer pendant shade", mat_white_lacquer, ceil_col, is_obstacle=False)
 add_cyl("Dining pendant warm bulb", 1.28, 4.38, 2.09, 0.07, 0.07, 0.06, mat_lamp_glow, col=ceil_col, obstacle=False, verts=18)
 
@@ -440,7 +589,7 @@ add_box("Master 3-door greige wardrobe", 5.20, 6.89, 1.20, 1.28, 0.54, 2.40, mat
 for seam_x in (4.98, 5.41):
     add_box("Master wardrobe door seam", seam_x, 7.165, 1.20, 0.008, 0.01, 2.34, mat_ac_vent, obstacle=False)
 add_box("Master walnut desk top", 4.18, 6.86, 0.73, 0.76, 0.48, 0.11, mat_walnut_wood, bevel=0.005)
-add_cyl("Master desk grey stool", 4.18, 6.92, 0.23, 0.16, 0.16, 0.44, mat_sofa_fabric, obstacle=False)
+add_cyl("Master desk grey stool", 4.18, 6.92, 0.23, 0.16, 0.16, 0.44, mat_desk_stool, obstacle=False)
 add_open_shelf_tower("Master walnut shelf tower", 3.60, 6.87, 0.40, 0.50, 2.40, open_dir="+y")
 
 
@@ -501,8 +650,8 @@ for obj in scene.objects:
     uv_layer = mesh.uv_layers.active.data
     mw = obj.matrix_world
 
-    # Special planar fit UV for Master yellow plaid rug so 2-tone split aligns cleanly
-    if obj.name == "Master yellow plaid rug":
+    # Special planar fit UV for Master yellow plaid rug & Dining striped stone tabletop
+    if obj.name in ("Master yellow plaid rug", "Dining oval stone tabletop"):
         xs = [v.co.x for v in mesh.vertices]
         ys = [v.co.y for v in mesh.vertices]
         x0, dx = min(xs), max(xs) - min(xs) or 1.0
