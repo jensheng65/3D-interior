@@ -1,0 +1,18 @@
+{
+  "objects": 313,
+  "rooms": 8,
+  "tour_seconds": 74,
+  "bathroom_count": 2,
+  "ensuite_access": "west from master bedroom; south wall closed",
+  "shared_bathroom_access": "north from kitchen",
+  "sample_count": 1804,
+  "wall_clearance_violations": [],
+  "scale": 1.1487522872658036,
+  "estimated_interior_m2": 70.743799,
+  "bathroom_access_checks": {
+    "ensuite_west_entry_clear": true,
+    "ensuite_south_old_entry_closed": true,
+    "shared_bathroom_north_entry_clear": true,
+    "shared_bathroom_east_wall_closed": true
+  }
+}

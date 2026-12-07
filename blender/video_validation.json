@@ -1,0 +1,19 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 800,
+            "height": 500,
+            "nb_frames": "889"
+        }
+    ],
+    "format": {
+        "duration": "74.083333",
+        "size": "3402468"
+    }
+}

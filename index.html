@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C 戶 3D 室內空間漫遊｜三視角互動預覽</title>
+    <meta
+      name="description"
+      content="C 戶（約 21.4 坪、兩間浴室修正版）雲端 3D 室內空間互動漫遊，支援第一人稱 FPS、魔獸世界第三人稱人物跟隨與全室俯瞰格局三視角切換。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app-shell" aria-label="3D 室內空間漫遊視窗">
+      <div id="canvas-container"></div>
+
+      <!-- Loading Screen -->
+      <div id="loading-overlay" role="status" aria-live="polite">
+        <div class="loading-panel">
+          <div class="loading-spinner" aria-hidden="true"></div>
+          <p class="loading-title">正在載入 C 戶 3D 室內模型…</p>
+          <p id="loading-detail" class="loading-sub">讀取 Blender 匯出網格與空間碰撞資料</p>
+        </div>
+      </div>
+
+      <!-- FPS Crosshair (only visible in Mode 1) -->
+      <div id="fps-crosshair" aria-hidden="true">
+        <span class="crosshair-h"></span>
+        <span class="crosshair-v"></span>
+      </div>
+
+      <!-- Floating Top-Down Room Labels Container (only visible in Mode 3) -->
+      <div id="room-labels-layer" aria-hidden="true"></div>
+
+      <!-- Top Navigation & Camera Switcher HUD -->
+      <header id="hud-header">
+        <div class="brand-cluster">
+          <h1 class="unit-title">C 戶 3D 室內漫遊</h1>
+          <div class="meta-row">
+            <span id="current-room-badge" class="room-badge">客餐廳</span>
+            <span class="unit-spec">約 21.4 坪 · 兩衛修正版</span>
+          </div>
+        </div>
+
+        <nav class="camera-switcher" role="tablist" aria-label="視角模式切換">
+          <button
+            id="mode-btn-fps"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-mode="fps"
+            class="mode-btn is-active"
+          >
+            <span class="key-cap">1</span>
+            <span class="mode-text">
+              <strong>第一人稱</strong>
+              <small>FPS 室內走動</small>
+            </span>
+          </button>
+
+          <button
+            id="mode-btn-wow"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-mode="wow"
+            class="mode-btn"
+          >
+            <span class="key-cap">2</span>
+            <span class="mode-text">
+              <strong>第三人稱</strong>
+              <small>魔獸世界跟隨</small>
+            </span>
+          </button>
+
+          <button
+            id="mode-btn-top"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-mode="top"
+            class="mode-btn"
+          >
+            <span class="key-cap">3</span>
+            <span class="mode-text">
+              <strong>俯瞰格局</strong>
+              <small>全室平面鳥瞰</small>
+            </span>
+          </button>
+        </nav>
+
+        <div class="utility-cluster">
+          <button id="btn-pointer-lock" type="button" class="util-btn" title="鎖定滑鼠以直接轉動第一人稱視角（Esc 解除）">
+            鎖定滑鼠準星
+          </button>
+          <button id="btn-toggle-labels" type="button" class="util-btn is-hidden" title="顯示或隱藏房間名稱標記">
+            隱藏房名標記
+          </button>
+          <button id="btn-reset-pos" type="button" class="util-btn" title="將人物移回客餐廳入口">
+            回到客廳起點
+          </button>
+        </div>
+      </header>
+
+      <!-- Bottom Contextual Guidance & Touch Controls -->
+      <footer id="hud-footer">
+        <div id="controls-hint-bar" class="hint-bar">
+          <!-- Populated dynamically per camera mode -->
+        </div>
+
+        <!-- Touch / On-screen D-Pad for mobile or mouse-only testing (hidden in Top-Down mode!) -->
+        <div id="touch-dpad" class="touch-dpad" aria-label="方向移動控制">
+          <button id="dpad-up" type="button" class="dpad-btn dpad-up" data-dir="forward" aria-label="前進">▲</button>
+          <button id="dpad-left" type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="左移">◀</button>
+          <button id="dpad-down" type="button" class="dpad-btn dpad-down" data-dir="backward" aria-label="後退">▼</button>
+          <button id="dpad-right" type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右移">▶</button>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

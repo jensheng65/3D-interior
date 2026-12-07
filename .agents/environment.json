@@ -1,9 +1,13 @@
 {
-  "install": "bash .agents/setup-blender-mcp.sh",
+  "install": "bash .agents/setup-blender-mcp.sh && npm install --no-audit --no-fund",
   "terminals": [
     {
-      "name": "Blender Headless MCP",
-      "command": "xvfb-run -a -s '-screen 0 1920x1080x24' blender --window-geometry 0 0 1920 1080"
+      "name": "Blender Headless MCP (C Unit)",
+      "command": "xvfb-run -a -s '-screen 0 1920x1080x24' blender --window-geometry 0 0 1920 1080 blender/C_Unit_RoomTour_v2.blend"
+    },
+    {
+      "name": "3D Interior Web Preview",
+      "command": "npm run dev"
     }
   ]
 }
