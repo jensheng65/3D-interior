@@ -1,0 +1,1708 @@
+{
+  "unitName": "C 戶（實景家具還原版｜約 21.4 坪）",
+  "bounds": {
+    "minX": -4.595,
+    "maxX": 6.8236,
+    "minZ": -11.028,
+    "maxZ": 1.6542,
+    "centerX": 1.1143,
+    "centerZ": -4.6869,
+    "ceilingHeight": 2.75
+  },
+  "spawn": {
+    "x": 1.3211,
+    "z": -1.5508,
+    "yaw": 0.0
+  },
+  "rooms": [
+    {
+      "name": "Living_Dining",
+      "label": "客餐廳",
+      "polygon_xz": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          3.676,
+          -0.0
+        ],
+        [
+          3.676,
+          -5.9735
+        ],
+        [
+          0.0,
+          -5.9735
+        ]
+      ],
+      "center_xz": [
+        1.838,
+        -2.9867
+      ]
+    },
+    {
+      "name": "Kitchen",
+      "label": "廚房",
+      "polygon_xz": [
+        [
+          -3.0327,
+          -0.0
+        ],
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          -1.838
+        ],
+        [
+          -3.0327,
+          -1.838
+        ]
+      ],
+      "center_xz": [
+        -1.5164,
+        -0.919
+      ]
+    },
+    {
+      "name": "Bedroom_01",
+      "label": "主臥",
+      "polygon_xz": [
+        [
+          2.6421,
+          -5.9735
+        ],
+        [
+          3.7679,
+          -5.9735
+        ],
+        [
+          3.7679,
+          -7.5243
+        ],
+        [
+          6.8236,
+          -7.5243
+        ],
+        [
+          6.8236,
+          -11.028
+        ],
+        [
+          4.0436,
+          -11.028
+        ],
+        [
+          2.6421,
+          -9.7989
+        ]
+      ],
+      "center_xz": [
+        4.3587,
+        -8.4072
+      ]
+    },
+    {
+      "name": "Bedroom_02",
+      "label": "次臥（北）",
+      "polygon_xz": [
+        [
+          3.676,
+          -3.0327
+        ],
+        [
+          6.8236,
+          -3.0327
+        ],
+        [
+          6.8236,
+          -5.9735
+        ],
+        [
+          3.676,
+          -5.9735
+        ]
+      ],
+      "center_xz": [
+        5.2498,
+        -4.5031
+      ]
+    },
+    {
+      "name": "Bedroom_03",
+      "label": "次臥（南）",
+      "polygon_xz": [
+        [
+          3.676,
+          -0.0
+        ],
+        [
+          6.8236,
+          -0.0
+        ],
+        [
+          6.8236,
+          -3.0327
+        ],
+        [
+          3.676,
+          -3.0327
+        ]
+      ],
+      "center_xz": [
+        5.2498,
+        -1.5164
+      ]
+    },
+    {
+      "name": "Bathroom_01_Ensuite",
+      "label": "① 主臥套衛",
+      "polygon_xz": [
+        [
+          3.7679,
+          -5.9735
+        ],
+        [
+          6.8236,
+          -5.9735
+        ],
+        [
+          6.8236,
+          -7.5243
+        ],
+        [
+          3.7679,
+          -7.5243
+        ]
+      ],
+      "center_xz": [
+        5.2957,
+        -6.7489
+      ]
+    },
+    {
+      "name": "Bathroom_02_Shared",
+      "label": "② 公用浴室",
+      "polygon_xz": [
+        [
+          -4.595,
+          1.6542
+        ],
+        [
+          -2.0953,
+          1.6542
+        ],
+        [
+          -2.0953,
+          -0.0
+        ],
+        [
+          -4.595,
+          -0.0
+        ]
+      ],
+      "center_xz": [
+        -3.3451,
+        0.8271
+      ]
+    },
+    {
+      "name": "Balcony",
+      "label": "陽台",
+      "polygon_xz": [
+        [
+          -1.5623,
+          -1.838
+        ],
+        [
+          0.0,
+          -1.838
+        ],
+        [
+          0.0,
+          -5.9735
+        ],
+        [
+          -0.8616,
+          -5.9735
+        ],
+        [
+          -1.5623,
+          -4.7788
+        ]
+      ],
+      "center_xz": [
+        -0.7972,
+        -4.0804
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "South entry wall pier",
+      "cx": -2.9753,
+      "cz": -0.0,
+      "hx": 0.0574,
+      "hz": 0.1034,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "South entry wall pier.001",
+      "cx": -0.9879,
+      "cz": -0.0,
+      "hx": 1.1602,
+      "hz": 0.1034,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "South entry wall pier.002",
+      "cx": 4.0034,
+      "cz": -0.0,
+      "hx": 2.8202,
+      "hz": 0.1034,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "East facade pier",
+      "cx": 6.8236,
+      "cz": -0.3733,
+      "hx": 0.3733,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "East facade sill wall",
+      "cx": 6.8236,
+      "cz": -1.6083,
+      "hx": 0.8616,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 0.85
+    },
+    {
+      "name": "East facade pier.001",
+      "cx": 6.8236,
+      "cz": -2.9695,
+      "hx": 0.4997,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "East facade sill wall.001",
+      "cx": 6.8236,
+      "cz": -4.2906,
+      "hx": 0.8214,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 0.85
+    },
+    {
+      "name": "East facade pier.002",
+      "cx": 6.8236,
+      "cz": -8.07,
+      "hx": 2.958,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Master north wall",
+      "cx": 5.4336,
+      "cz": -11.028,
+      "hx": 1.39,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Master diagonal facade pier",
+      "cx": 2.6939,
+      "cz": -9.8443,
+      "hx": 0.0689,
+      "hz": 0.1034,
+      "ux": 0.75181,
+      "uz": -0.65938,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Master diagonal facade sill wall",
+      "cx": 3.3417,
+      "cz": -10.4124,
+      "hx": 0.7926,
+      "hz": 0.1034,
+      "ux": 0.75181,
+      "uz": -0.65938,
+      "yMin": 0.0,
+      "yMax": 0.62
+    },
+    {
+      "name": "Master diagonal facade pier.001",
+      "cx": 3.9906,
+      "cz": -10.9815,
+      "hx": 0.0705,
+      "hz": 0.1034,
+      "ux": 0.75181,
+      "uz": -0.65938,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Master west wall",
+      "cx": 2.6421,
+      "cz": -7.8862,
+      "hx": 1.9127,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living north / master entrance pier",
+      "cx": 0.2872,
+      "cz": -5.9735,
+      "hx": 0.2872,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living north / master entrance sill wall",
+      "cx": 1.4934,
+      "cz": -5.9735,
+      "hx": 0.919,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 0.95
+    },
+    {
+      "name": "Living north / master entrance pier.001",
+      "cx": 2.5847,
+      "cz": -5.9735,
+      "hx": 0.1723,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living north / master entrance pier.002",
+      "cx": 3.699,
+      "cz": -5.9735,
+      "hx": 0.0689,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Ensuite south CLOSED to Bedroom 02",
+      "cx": 5.2957,
+      "cz": -5.9735,
+      "hx": 1.5278,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Bathroom north",
+      "cx": 5.2957,
+      "cz": -7.5243,
+      "hx": 1.5278,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Ensuite west ENTRY from master pier",
+      "cx": 3.7679,
+      "cz": -6.0195,
+      "hx": 0.046,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Ensuite west ENTRY from master pier.001",
+      "cx": 3.7679,
+      "cz": -7.2314,
+      "hx": 0.2929,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Shared bathroom north exterior",
+      "cx": -3.8139,
+      "cz": -0.0,
+      "hx": 0.7812,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Shared bathroom south",
+      "cx": -3.3452,
+      "cz": 1.6542,
+      "hx": 1.2498,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Shared bathroom east",
+      "cx": -2.0953,
+      "cz": 0.8271,
+      "hx": 0.8271,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Shared bathroom west pier",
+      "cx": -4.595,
+      "cz": 1.4819,
+      "hx": 0.1723,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Shared bathroom west sill wall",
+      "cx": -4.595,
+      "cz": 0.8501,
+      "hx": 0.4595,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 1.25
+    },
+    {
+      "name": "Shared bathroom west pier.001",
+      "cx": -4.595,
+      "cz": 0.1953,
+      "hx": 0.1953,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living / bedrooms pier",
+      "cx": 3.676,
+      "cz": -0.0689,
+      "hx": 0.0689,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living / bedrooms pier.001",
+      "cx": 3.676,
+      "cz": -2.7283,
+      "hx": 1.7174,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living / bedrooms pier.002",
+      "cx": 3.676,
+      "cz": -5.6461,
+      "hx": 0.3274,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Between bedrooms",
+      "cx": 5.2498,
+      "cz": -3.0327,
+      "hx": 1.5738,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living west / balcony pier",
+      "cx": 0.0,
+      "cz": -0.0689,
+      "hx": 0.0689,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living west / balcony pier.001",
+      "cx": 0.0,
+      "cz": -2.5675,
+      "hx": 1.2234,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Living west / balcony pier.002",
+      "cx": 0.0,
+      "cz": -5.7897,
+      "hx": 0.1838,
+      "hz": 0.0747,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Kitchen north",
+      "cx": -1.5164,
+      "cz": -1.838,
+      "hx": 1.5164,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Kitchen west pier",
+      "cx": -3.0327,
+      "cz": -0.4021,
+      "hx": 0.4021,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Kitchen west sill wall",
+      "cx": -3.0327,
+      "cz": -1.0798,
+      "hx": 0.2757,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 1.03
+    },
+    {
+      "name": "Kitchen west pier.001",
+      "cx": -3.0327,
+      "cz": -1.5968,
+      "hx": 0.2412,
+      "hz": 0.1034,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Bedroom 03 corner column",
+      "cx": 6.5479,
+      "cz": -0.3217,
+      "hx": 0.2757,
+      "hz": 0.3217,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Master service duct",
+      "cx": 6.5479,
+      "cz": -7.7541,
+      "hx": 0.2757,
+      "hz": 0.2298,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Balcony north end",
+      "cx": -0.4308,
+      "cz": -5.9735,
+      "hx": 0.4308,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Balcony south end",
+      "cx": -0.7812,
+      "cz": -1.838,
+      "hx": 0.7812,
+      "hz": 0.0747,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.75
+    },
+    {
+      "name": "Balcony curb",
+      "cx": -1.5623,
+      "cz": -3.3084,
+      "hx": 1.4704,
+      "hz": 0.0689,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.0,
+      "yMax": 0.18
+    },
+    {
+      "name": "Balcony curb.001",
+      "cx": -1.2119,
+      "cz": -5.3762,
+      "hx": 0.6925,
+      "hz": 0.0689,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 0.0,
+      "yMax": 0.18
+    },
+    {
+      "name": "Balcony sliding leaf A jamb",
+      "cx": 0.0,
+      "cz": -4.7214,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf A jamb.001",
+      "cx": 0.0,
+      "cz": -5.5829,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf A transom",
+      "cx": 0.0,
+      "cz": -5.1522,
+      "hx": 0.4308,
+      "hz": 0.0431,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.8563,
+      "yMax": 0.9013
+    },
+    {
+      "name": "Balcony sliding leaf A mullion",
+      "cx": 0.0,
+      "cz": -5.1522,
+      "hx": 0.0207,
+      "hz": 0.0431,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.8788,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf A glass",
+      "cx": 0.0,
+      "cz": -5.1522,
+      "hx": 0.4308,
+      "hz": 0.0069,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf B jamb",
+      "cx": -0.046,
+      "cz": -4.7214,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf B jamb.001",
+      "cx": -0.046,
+      "cz": -5.5829,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf B transom",
+      "cx": -0.046,
+      "cz": -5.1522,
+      "hx": 0.4308,
+      "hz": 0.0431,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.8563,
+      "yMax": 0.9013
+    },
+    {
+      "name": "Balcony sliding leaf B mullion",
+      "cx": -0.046,
+      "cz": -5.1522,
+      "hx": 0.0207,
+      "hz": 0.0431,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.8788,
+      "yMax": 2.37
+    },
+    {
+      "name": "Balcony sliding leaf B glass",
+      "cx": -0.046,
+      "cz": -5.1522,
+      "hx": 0.4308,
+      "hz": 0.0069,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.04,
+      "yMax": 2.37
+    },
+    {
+      "name": "Entry dark door",
+      "cx": 0.6778,
+      "cz": -0.0,
+      "hx": 0.5055,
+      "hz": 0.0345,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.2
+    },
+    {
+      "name": "Balcony railing 0 jamb",
+      "cx": -1.5623,
+      "cz": -1.838,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Balcony railing 0 jamb.001",
+      "cx": -1.5623,
+      "cz": -4.7788,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Balcony railing 0 rail",
+      "cx": -1.5623,
+      "cz": -3.3084,
+      "hx": 1.4704,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.1525,
+      "yMax": 0.2075
+    },
+    {
+      "name": "Balcony railing 0 rail.001",
+      "cx": -1.5623,
+      "cz": -3.3084,
+      "hx": 1.4704,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 1.1325,
+      "yMax": 1.1875
+    },
+    {
+      "name": "Balcony railing 0 glass",
+      "cx": -1.5623,
+      "cz": -3.3084,
+      "hx": 1.4704,
+      "hz": 0.0069,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Balcony railing 1 jamb",
+      "cx": -1.5623,
+      "cz": -4.7788,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Balcony railing 1 jamb.001",
+      "cx": -0.8616,
+      "cz": -5.9735,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Balcony railing 1 rail",
+      "cx": -1.2119,
+      "cz": -5.3762,
+      "hx": 0.6925,
+      "hz": 0.0488,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 0.1525,
+      "yMax": 0.2075
+    },
+    {
+      "name": "Balcony railing 1 rail.001",
+      "cx": -1.2119,
+      "cz": -5.3762,
+      "hx": 0.6925,
+      "hz": 0.0488,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 1.1325,
+      "yMax": 1.1875
+    },
+    {
+      "name": "Balcony railing 1 glass",
+      "cx": -1.2119,
+      "cz": -5.3762,
+      "hx": 0.6925,
+      "hz": 0.0069,
+      "ux": 0.50593,
+      "uz": -0.86257,
+      "yMin": 0.18,
+      "yMax": 1.16
+    },
+    {
+      "name": "Shower screen jamb",
+      "cx": 5.5714,
+      "cz": -6.0539,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Shower screen jamb.001",
+      "cx": 5.5714,
+      "cz": -7.4439,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Shower screen glass",
+      "cx": 5.5714,
+      "cz": -6.7489,
+      "hx": 0.695,
+      "hz": 0.0069,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Shared shower glass screen jamb",
+      "cx": -3.6415,
+      "cz": 1.5508,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Shared shower glass screen jamb.001",
+      "cx": -3.6415,
+      "cz": 0.0919,
+      "hx": 0.0287,
+      "hz": 0.0488,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Shared shower glass screen glass",
+      "cx": -3.6415,
+      "cz": 0.8214,
+      "hx": 0.7295,
+      "hz": 0.0069,
+      "ux": -0.0,
+      "uz": -1.0,
+      "yMin": 0.07,
+      "yMax": 2.16
+    },
+    {
+      "name": "Kitchen lower cabinets",
+      "cx": -1.4819,
+      "cz": -1.5049,
+      "hx": 1.39,
+      "hz": 0.3044,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.01,
+      "yMax": 0.85
+    },
+    {
+      "name": "Kitchen quartz countertop",
+      "cx": -1.4819,
+      "cz": -1.4934,
+      "hx": 1.4187,
+      "hz": 0.3389,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.8525,
+      "yMax": 0.9075
+    },
+    {
+      "name": "Cabinet seam",
+      "cx": -2.4354,
+      "cz": -1.1867,
+      "hx": 0.0069,
+      "hz": 0.0069,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.07,
+      "yMax": 0.79
+    },
+    {
+      "name": "Cabinet seam.001",
+      "cx": -1.7461,
+      "cz": -1.1867,
+      "hx": 0.0069,
+      "hz": 0.0069,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.07,
+      "yMax": 0.79
+    },
+    {
+      "name": "Cabinet seam.002",
+      "cx": -1.0569,
+      "cz": -1.1867,
+      "hx": 0.0069,
+      "hz": 0.0069,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.07,
+      "yMax": 0.79
+    },
+    {
+      "name": "Cabinet seam.003",
+      "cx": -0.3676,
+      "cz": -1.1867,
+      "hx": 0.0069,
+      "hz": 0.0069,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.07,
+      "yMax": 0.79
+    },
+    {
+      "name": "Hob black glass",
+      "cx": -2.2975,
+      "cz": -1.4589,
+      "hx": 0.3733,
+      "hz": 0.2298,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.909,
+      "yMax": 0.927
+    },
+    {
+      "name": "Gas burner",
+      "cx": -2.4928,
+      "cz": -1.4589,
+      "hx": 0.1,
+      "hz": 0.1,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.9275,
+      "yMax": 0.9525
+    },
+    {
+      "name": "Gas burner.001",
+      "cx": -2.1022,
+      "cz": -1.4589,
+      "hx": 0.1,
+      "hz": 0.1,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.9275,
+      "yMax": 0.9525
+    },
+    {
+      "name": "Sink rim",
+      "cx": -0.6893,
+      "cz": -1.4589,
+      "hx": 0.3676,
+      "hz": 0.2355,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.9075,
+      "yMax": 0.9325
+    },
+    {
+      "name": "Sink dark basin",
+      "cx": -0.6893,
+      "cz": -1.4589,
+      "hx": 0.3044,
+      "hz": 0.1838,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.9285,
+      "yMax": 0.9435
+    },
+    {
+      "name": "Faucet stem",
+      "cx": -0.6778,
+      "cz": -1.7002,
+      "hx": 0.022,
+      "hz": 0.022,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.92,
+      "yMax": 1.24
+    },
+    {
+      "name": "Faucet spout",
+      "cx": -0.6778,
+      "cz": -1.5853,
+      "hx": 0.1149,
+      "hz": 0.0201,
+      "ux": -0.0,
+      "uz": 1.0,
+      "yMin": 1.2125,
+      "yMax": 1.2475
+    },
+    {
+      "name": "Vanity cabinet",
+      "cx": 4.2159,
+      "cz": -7.1682,
+      "hx": 0.3733,
+      "hz": 0.2872,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.08,
+      "yMax": 0.8
+    },
+    {
+      "name": "Vanity countertop",
+      "cx": 4.2159,
+      "cz": -7.1567,
+      "hx": 0.4136,
+      "hz": 0.3217,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.8025,
+      "yMax": 0.8575
+    },
+    {
+      "name": "Basin",
+      "cx": 4.2159,
+      "cz": -7.1338,
+      "hx": 0.2757,
+      "hz": 0.1838,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.845,
+      "yMax": 0.895
+    },
+    {
+      "name": "Basin tap",
+      "cx": 4.2159,
+      "cz": -7.3865,
+      "hx": 0.019,
+      "hz": 0.019,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.86,
+      "yMax": 1.1
+    },
+    {
+      "name": "WC tank",
+      "cx": 5.1119,
+      "cz": -7.2946,
+      "hx": 0.2183,
+      "hz": 0.1264,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.255,
+      "yMax": 0.905
+    },
+    {
+      "name": "Toilet pedestal",
+      "cx": 5.1119,
+      "cz": -6.9959,
+      "hx": 0.1838,
+      "hz": 0.2412,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.01,
+      "yMax": 0.47
+    },
+    {
+      "name": "Toilet bowl",
+      "cx": 5.1119,
+      "cz": -6.95,
+      "hx": 0.2642,
+      "hz": 0.3733,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.305,
+      "yMax": 0.555
+    },
+    {
+      "name": "WC inner",
+      "cx": 5.1119,
+      "cz": -6.8925,
+      "hx": 0.1781,
+      "hz": 0.2527,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.526,
+      "yMax": 0.544
+    },
+    {
+      "name": "Shower riser",
+      "cx": 6.6972,
+      "cz": -6.8695,
+      "hx": 0.018,
+      "hz": 0.018,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.8,
+      "yMax": 2.1
+    },
+    {
+      "name": "Shared vanity cabinet",
+      "cx": -2.5043,
+      "cz": 1.3211,
+      "hx": 0.3159,
+      "hz": 0.2527,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.08,
+      "yMax": 0.8
+    },
+    {
+      "name": "Shared vanity countertop",
+      "cx": -2.5043,
+      "cz": 1.2981,
+      "hx": 0.3561,
+      "hz": 0.2872,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.8025,
+      "yMax": 0.8575
+    },
+    {
+      "name": "Shared basin",
+      "cx": -2.5043,
+      "cz": 1.2636,
+      "hx": 0.2642,
+      "hz": 0.1723,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.845,
+      "yMax": 0.895
+    },
+    {
+      "name": "Shared basin tap",
+      "cx": -2.5043,
+      "cz": 1.5164,
+      "hx": 0.019,
+      "hz": 0.019,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.86,
+      "yMax": 1.1
+    },
+    {
+      "name": "Shared WC tank",
+      "cx": -3.251,
+      "cz": 1.4359,
+      "hx": 0.2068,
+      "hz": 0.1264,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.255,
+      "yMax": 0.905
+    },
+    {
+      "name": "Shared toilet pedestal",
+      "cx": -3.251,
+      "cz": 1.1832,
+      "hx": 0.1838,
+      "hz": 0.2412,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.01,
+      "yMax": 0.47
+    },
+    {
+      "name": "Shared toilet bowl",
+      "cx": -3.251,
+      "cz": 1.0798,
+      "hx": 0.2527,
+      "hz": 0.3561,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.305,
+      "yMax": 0.555
+    },
+    {
+      "name": "Shared WC inner",
+      "cx": -3.251,
+      "cz": 1.0339,
+      "hx": 0.1723,
+      "hz": 0.2412,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.526,
+      "yMax": 0.544
+    },
+    {
+      "name": "Shared shower riser",
+      "cx": -4.4342,
+      "cz": 1.4819,
+      "hx": 0.018,
+      "hz": 0.018,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.8,
+      "yMax": 2.1
+    },
+    {
+      "name": "TV warm stone panel",
+      "cx": 0.0689,
+      "cz": -2.1137,
+      "hx": 0.0402,
+      "hz": 0.7237,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.04,
+      "yMax": 2.52
+    },
+    {
+      "name": "TV floating oak low cabinet",
+      "cx": 0.2298,
+      "cz": -2.4124,
+      "hx": 0.2183,
+      "hz": 1.0109,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.17,
+      "yMax": 0.45
+    },
+    {
+      "name": "Entry tall shoe cabinet L",
+      "cx": 1.4015,
+      "cz": -0.2527,
+      "hx": 0.1953,
+      "hz": 0.2298,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.42
+    },
+    {
+      "name": "Entry lower shoe cabinet R",
+      "cx": 1.9414,
+      "cz": -0.2527,
+      "hx": 0.3446,
+      "hz": 0.2298,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 0.9
+    },
+    {
+      "name": "Entry niche counter",
+      "cx": 1.9414,
+      "cz": -0.2527,
+      "hx": 0.3446,
+      "hz": 0.2355,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.905,
+      "yMax": 0.935
+    },
+    {
+      "name": "TV right greige tall pillar cabinet",
+      "cx": 0.2298,
+      "cz": -3.5611,
+      "hx": 0.2183,
+      "hz": 0.1493,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.52
+    },
+    {
+      "name": "Sofa base module S",
+      "cx": 3.0557,
+      "cz": -2.0907,
+      "hx": 0.5169,
+      "hz": 0.6318,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.06,
+      "yMax": 0.38
+    },
+    {
+      "name": "Sofa base module N",
+      "cx": 3.0557,
+      "cz": -3.3658,
+      "hx": 0.5169,
+      "hz": 0.6318,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.06,
+      "yMax": 0.38
+    },
+    {
+      "name": "Sofa backrest",
+      "cx": 3.4463,
+      "cz": -2.7283,
+      "hx": 0.1264,
+      "hz": 1.2636,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.29,
+      "yMax": 0.83
+    },
+    {
+      "name": "Sofa armrest S",
+      "cx": 3.0787,
+      "cz": -1.39,
+      "hx": 0.494,
+      "hz": 0.0862,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.12,
+      "yMax": 0.64
+    },
+    {
+      "name": "Sofa armrest N",
+      "cx": 3.0787,
+      "cz": -4.0666,
+      "hx": 0.494,
+      "hz": 0.0862,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.12,
+      "yMax": 0.64
+    },
+    {
+      "name": "Living round white ottoman",
+      "cx": 2.3435,
+      "cz": -1.6542,
+      "hx": 0.2757,
+      "hz": 0.2757,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.01,
+      "yMax": 0.35
+    },
+    {
+      "name": "Sofa side table top",
+      "cx": 3.1935,
+      "cz": -4.2963,
+      "hx": 0.2298,
+      "hz": 0.3446,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.496,
+      "yMax": 0.524
+    },
+    {
+      "name": "Dining oval stone tabletop",
+      "cx": 1.4704,
+      "cz": -5.0315,
+      "hx": 0.4825,
+      "hz": 0.7582,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.724,
+      "yMax": 0.756
+    },
+    {
+      "name": "Dining chair S seat",
+      "cx": 1.4704,
+      "cz": -4.3882,
+      "hx": 0.2412,
+      "hz": 0.2298,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.4275,
+      "yMax": 0.4725
+    },
+    {
+      "name": "Dining chair N seat",
+      "cx": 1.4704,
+      "cz": -5.6748,
+      "hx": 0.2412,
+      "hz": 0.2298,
+      "ux": -1.0,
+      "uz": 0.0,
+      "yMin": 0.4275,
+      "yMax": 0.4725
+    },
+    {
+      "name": "Master bed headboard",
+      "cx": 6.6743,
+      "cz": -9.9252,
+      "hx": 0.046,
+      "hz": 0.8501,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 1.12
+    },
+    {
+      "name": "Master bed frame",
+      "cx": 5.6748,
+      "cz": -9.9252,
+      "hx": 0.9879,
+      "hz": 0.8271,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.09,
+      "yMax": 0.31
+    },
+    {
+      "name": "Master bed footboard",
+      "cx": 4.6869,
+      "cz": -9.9252,
+      "hx": 0.0258,
+      "hz": 0.8271,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.09,
+      "yMax": 0.45
+    },
+    {
+      "name": "Master quilted mattress",
+      "cx": 5.6863,
+      "cz": -9.9252,
+      "hx": 0.9535,
+      "hz": 0.7926,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.3,
+      "yMax": 0.54
+    },
+    {
+      "name": "Master walnut side table top",
+      "cx": 4.2734,
+      "cz": -10.6604,
+      "hx": 0.2068,
+      "hz": 0.2068,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.529,
+      "yMax": 0.551
+    },
+    {
+      "name": "Master 3-door greige wardrobe",
+      "cx": 5.9735,
+      "cz": -7.9149,
+      "hx": 0.7352,
+      "hz": 0.3102,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.4
+    },
+    {
+      "name": "Master walnut desk top",
+      "cx": 4.8018,
+      "cz": -7.8804,
+      "hx": 0.4365,
+      "hz": 0.2757,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.675,
+      "yMax": 0.785
+    },
+    {
+      "name": "Master walnut shelf tower side L",
+      "cx": 3.9195,
+      "cz": -7.8919,
+      "hx": 0.0138,
+      "hz": 0.2872,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.4
+    },
+    {
+      "name": "Master walnut shelf tower side R",
+      "cx": 4.3515,
+      "cz": -7.8919,
+      "hx": 0.0138,
+      "hz": 0.2872,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.4
+    },
+    {
+      "name": "Master walnut shelf tower back",
+      "cx": 4.1355,
+      "cz": -7.6185,
+      "hx": 0.2022,
+      "hz": 0.0138,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.4
+    },
+    {
+      "name": "Bed02 walnut open shelf tower side S",
+      "cx": 3.9977,
+      "cz": -3.1039,
+      "hx": 0.2757,
+      "hz": 0.0138,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.36
+    },
+    {
+      "name": "Bed02 walnut open shelf tower side N",
+      "cx": 3.9977,
+      "cz": -3.4669,
+      "hx": 0.2757,
+      "hz": 0.0138,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.36
+    },
+    {
+      "name": "Bed02 walnut open shelf tower back",
+      "cx": 3.7357,
+      "cz": -3.2854,
+      "hx": 0.0138,
+      "hz": 0.1677,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.36
+    },
+    {
+      "name": "Bed02 greige 2-door wardrobe",
+      "cx": 4.0206,
+      "cz": -3.9287,
+      "hx": 0.2987,
+      "hz": 0.448,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.0,
+      "yMax": 2.36
+    },
+    {
+      "name": "Balcony SANLUX AC outdoor unit",
+      "cx": -0.7812,
+      "cz": -2.2056,
+      "hx": 0.4136,
+      "hz": 0.1723,
+      "ux": 1.0,
+      "uz": -0.0,
+      "yMin": 0.06,
+      "yMax": 0.62
+    }
+  ]
+}
