@@ -393,6 +393,8 @@ async function initScene() {
         parentNameLower.includes("cross beam");
       const isCeilingSlab =
         nameLower.includes("/ ceiling") || parentNameLower.includes("/ ceiling");
+      const isBalconyCeiling =
+        isCeilingSlab && (nameLower.includes("balcony") || parentNameLower.includes("balcony"));
 
       const isCeiling =
         Boolean(ud.is_ceiling || parentUd.is_ceiling) ||
@@ -413,10 +415,15 @@ async function initScene() {
       if (obj.isMesh) {
         const isGlass =
           obj.material &&
-          (obj.material.transparent || (obj.material.name || "").toLowerCase().includes("glazing"));
+          (obj.material.transparent ||
+            (obj.material.name || "").toLowerCase().includes("glazing") ||
+            (obj.material.name || "").toLowerCase().includes("reeded") ||
+            (obj.material.name || "").toLowerCase().includes("curtain"));
 
-        // Enable shadow casting on ceilings too so outdoor sunlight does not pierce through the roof indoors!
-        obj.castShadow = !isGlass && !isDiffuser;
+        const isLampBulb = nameLower.includes("warm bulb") || parentNameLower.includes("warm bulb");
+
+        // Enable shadow casting on ceilings & furniture so outdoor sunlight does not pierce through the roof indoors!
+        obj.castShadow = !isGlass && !isDiffuser && !isLampBulb;
         obj.receiveShadow = true;
 
         if (isDiffuser) {
@@ -425,9 +432,9 @@ async function initScene() {
           diffuserBoxes.push(bbox);
         } else if (isSoffitOrBeam) {
           obj.material = ceilMats.soffitMat;
-        } else if (isCeilingSlab) {
+        } else if (isCeilingSlab && !isBalconyCeiling) {
           obj.material = ceilMats.slabMat;
-        } else if (isGlass && obj.material) {
+        } else if (obj.material && (obj.material.name || "").toLowerCase().includes("glazing")) {
           obj.material.transparent = true;
           obj.material.opacity = 0.28;
           obj.material.depthWrite = false;
@@ -438,7 +445,6 @@ async function initScene() {
         if (
           !isGlass &&
           (colsCsv.includes("02_Walls") ||
-            colsCsv.includes("05_Ceilings") ||
             isCeilingSlab ||
             isSoffitOrBeam ||
             isLintel ||
@@ -449,6 +455,11 @@ async function initScene() {
         }
       }
     });
+
+    // Warm glow from the signature Dining Saucer Pendant Lamp (hidden in Top-Down mode via indoorCeilingExtras)
+    const diningPendantLight = new THREE.PointLight(0xffebc2, 0.85, 6.5, 1.3);
+    diningPendantLight.position.set(1.28 * 1.148752, 2.02, -4.38 * 1.148752);
+    indoorCeilingExtras.add(diningPendantLight);
 
     // Add recessed downlight bezels + warm ceiling halos around each room diffuser
     const bezelGeo = new THREE.RingGeometry(0.086, 0.128, 32);
