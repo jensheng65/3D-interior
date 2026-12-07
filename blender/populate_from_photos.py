@@ -398,19 +398,21 @@ add_cyl("Dining pendant warm bulb", 1.28, 4.38, 2.09, 0.07, 0.07, 0.06, mat_lamp
 
 # ==============================================================================
 # 2. MASTER BEDROOM (IMG_3181, IMG_3182)
+# Headboard is flush against the EAST wall (x = 5.85), facing WEST (-X) toward the diagonal window!
 # ==============================================================================
-# White Queen Bed along north wall (y = 9.52, x in [4.05, 5.48])
-add_box("Master bed headboard", 4.76, 9.49, 0.56, 1.46, 0.08, 1.12, mat_white_lacquer, bevel=0.01)
-add_box("Master bed frame", 4.76, 8.58, 0.20, 1.44, 1.76, 0.22, mat_white_lacquer, bevel=0.008)
-add_box("Master quilted mattress", 4.76, 8.56, 0.42, 1.38, 1.70, 0.24, mat_mattress, bevel=0.04)
-for bx, by in ((4.08, 7.73), (5.44, 7.73)):
-    add_cyl("Master bed post", bx, by, 0.22, 0.025, 0.025, 0.44, mat_white_lacquer, obstacle=False, verts=14)
+add_box("Master bed headboard", 5.81, 8.64, 0.56, 0.08, 1.48, 1.12, mat_white_lacquer, bevel=0.01)
+add_box("Master bed frame", 4.94, 8.64, 0.20, 1.72, 1.44, 0.22, mat_white_lacquer, bevel=0.008)
+add_box("Master bed footboard", 4.08, 8.64, 0.27, 0.045, 1.44, 0.36, mat_white_lacquer, bevel=0.008)
+add_box("Master quilted mattress", 4.95, 8.64, 0.42, 1.66, 1.38, 0.24, mat_mattress, bevel=0.04)
+for by in (7.93, 9.35):
+    add_cyl("Master bed post", 4.08, by, 0.23, 0.025, 0.025, 0.46, mat_white_lacquer, obstacle=False, verts=14)
 
-# Round walnut side table & signature yellow/cream runner rug (IMG_3181)
-add_cyl("Master walnut side table top", 3.56, 8.85, 0.54, 0.19, 0.19, 0.022, mat_walnut_wood)
-add_cyl("Master walnut side table base", 3.56, 8.85, 0.015, 0.16, 0.16, 0.025, mat_walnut_wood, obstacle=False)
-add_cyl("Master walnut side table stem", 3.56, 8.85, 0.275, 0.016, 0.016, 0.52, mat_walnut_wood, obstacle=False, verts=12)
-add_box("Master yellow plaid rug", 3.56, 7.92, 0.008, 0.72, 1.56, 0.014, mat_yellow_rug, rot_z=0.04, obstacle=False)
+# Round walnut side table near window & NW corner of footboard + yellow/cream runner rug along foot of bed (IMG_3181 & IMG_3182)
+add_cyl("Master walnut side table top", 3.72, 9.28, 0.54, 0.18, 0.18, 0.022, mat_walnut_wood)
+add_cyl("Master walnut side table base", 3.72, 9.28, 0.015, 0.15, 0.15, 0.025, mat_walnut_wood, obstacle=False)
+add_cyl("Master walnut side table stem", 3.72, 9.28, 0.275, 0.016, 0.016, 0.52, mat_walnut_wood, obstacle=False, verts=12)
+add_box("Master yellow plaid rug", 3.66, 8.20, 0.008, 0.68, 1.72, 0.014, mat_yellow_rug, obstacle=False)
+
 
 def add_open_shelf_tower(prefix, cx, cy, width, depth, height, open_dir="+y"):
     # Side panels, back panel, top/bottom Closed doors + open middle shelves matching IMG_3182 & IMG_3186
@@ -434,24 +436,21 @@ def add_open_shelf_tower(prefix, cx, cy, width, depth, height, open_dir="+y"):
 
 
 # Built-in 3-door Greige Wardrobe + Walnut Vanity Desk + Open Shelf Tower along south wall y = 6.55 (IMG_3182)
-add_box("Master 3-door greige wardrobe", 5.06, 6.84, 1.20, 1.12, 0.54, 2.40, mat_taupe_cabinet, bevel=0.006)
-for seam_x in (4.86, 5.24):
-    add_box("Master wardrobe door seam", seam_x, 7.115, 1.20, 0.008, 0.01, 2.34, mat_ac_vent, obstacle=False)
-add_box("Master walnut desk top", 4.18, 6.82, 0.73, 0.64, 0.48, 0.11, mat_walnut_wood, bevel=0.005)
-add_cyl("Master desk grey stool", 4.18, 6.88, 0.23, 0.16, 0.16, 0.44, mat_sofa_fabric, obstacle=False)
-add_open_shelf_tower("Master walnut shelf tower", 3.66, 6.83, 0.40, 0.50, 2.40, open_dir="+y")
+add_box("Master 3-door greige wardrobe", 5.20, 6.89, 1.20, 1.28, 0.54, 2.40, mat_taupe_cabinet, bevel=0.006)
+for seam_x in (4.98, 5.41):
+    add_box("Master wardrobe door seam", seam_x, 7.165, 1.20, 0.008, 0.01, 2.34, mat_ac_vent, obstacle=False)
+add_box("Master walnut desk top", 4.18, 6.86, 0.73, 0.76, 0.48, 0.11, mat_walnut_wood, bevel=0.005)
+add_cyl("Master desk grey stool", 4.18, 6.92, 0.23, 0.16, 0.16, 0.44, mat_sofa_fabric, obstacle=False)
+add_open_shelf_tower("Master walnut shelf tower", 3.60, 6.87, 0.40, 0.50, 2.40, open_dir="+y")
 
 
 # ==============================================================================
 # 3. BEDROOM 02 NORTH (IMG_3186, IMG_3187) & BEDROOM 03 SOUTH (IMG_3190, IMG_3191)
+# (Interior door leaves omitted per user request for unobstructed view & movement)
 # ==============================================================================
 # Bedroom 02 Built-in Greige Wardrobe + Left Walnut Open Shelf Unit (IMG_3186: along west wall south of door)
 add_open_shelf_tower("Bed02 walnut open shelf tower", 3.48, 2.86, 0.48, 0.34, 2.36, open_dir="+x")
 add_box("Bed02 greige 2-door wardrobe", 3.50, 3.42, 1.18, 0.52, 0.78, 2.36, mat_taupe_cabinet, bevel=0.006)
-
-# Open white interior door leaves parked neatly against side walls (IMG_3185, IMG_3186)
-add_box("Bed02 open white door leaf", 3.56, 4.66, 1.08, 0.68, 0.045, 2.12, mat_white_lacquer, rot_z=0.12)
-add_box("Bed03 open white door leaf", 3.56, 0.90, 1.08, 0.68, 0.045, 2.12, mat_white_lacquer, rot_z=-0.10)
 
 
 # ==============================================================================
